@@ -5,637 +5,791 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sprint 2 Testing Plan — TEC Upzoids</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --teal:    #5d9199;
-    --yellow:  #efd032;
-    --blue:    #5e6a92;
-    --green:   #8fa04e;
-    --purple:  #915e7a;
-    --orange:  #e47856;
+:root {
+  --teal:   #5d9199;
+  --yellow: #efd032;
+  --blue:   #5e6a92;
+  --green:  #8fa04e;
+  --orange: #e47856;
+  --bg:     #f7f6f2;
+  --white:  #ffffff;
+  --code:   #eeecea;
+  --ink:    #1e1e1e;
+  --mid:    #4a4845;
+  --light:  #8a8784;
+  --rule:   #dddad4;
+}
 
-    --bg:          #f7f6f2;
-    --bg-card:     #ffffff;
-    --bg-code:     #eeecea;
-    --ink:         #1e1e1e;
-    --ink-mid:     #4a4845;
-    --ink-light:   #8a8784;
-    --rule:        #dddad4;
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 0 64px;
+}
 
-    --vivian-pass:    #8fa04e;
-    --vivian-pass-bg: #f2f6e8;
-    --vivian-fail:    #e47856;
-    --vivian-fail-bg: #fdf0eb;
-    --ryan-pass:      #5d9199;
-    --ryan-pass-bg:   #eaf4f5;
-    --ryan-fail:      #915e7a;
-    --ryan-fail-bg:   #f5edf2;
+/* HEADER */
+.header {
+  background: var(--white);
+  border-bottom: 3px solid var(--yellow);
+  padding: 32px 28px 24px;
+  margin-bottom: 28px;
+}
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.header h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--mid);
+}
+.meta span strong { color: var(--ink); font-weight: 500; }
 
-    --expect-bg:  #eaf4f5;
-    --expect-c:   #2d6b72;
-    --expect-bar: #5d9199;
-    --warn-bg:    #fef9e5;
-    --warn-c:     #7a6200;
-    --warn-bar:   #efd032;
-    --neg-bg:     #fdf0eb;
-    --neg-c:      #8a3518;
-    --neg-bar:    #e47856;
-  }
+/* ROSTER */
+.roster {
+  padding: 0 28px;
+  margin-bottom: 36px;
+}
+.roster-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 8px;
+}
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 5px;
+}
+.roster-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--blue);
+  padding: 8px 12px;
+}
+.roster-card .rname  { display: block; font-weight: 500; font-size: 13px; }
+.roster-card .remail { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--mid); margin: 3px 0 2px; }
+.roster-card .rrole  { display: block; font-size: 11px; color: var(--light); }
 
-  body {
-    font-family: 'IBM Plex Sans', sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.6;
-    padding: 24px 0 64px;
-    max-width: 980px;
-    margin: 0 auto;
-  }
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--rule); margin: 0 28px 32px; }
 
-  /* ── HEADER ── */
-  .doc-header {
-    padding: 40px 28px 28px;
-    border-bottom: 3px solid var(--yellow);
-    margin-bottom: 36px;
-    background: linear-gradient(135deg, #fff 0%, #f0f4f8 100%);
-  }
-  .doc-header .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 10px;
-  }
-  .doc-header h1 {
-    font-size: 30px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 16px;
-  }
-  .doc-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    font-size: 13px;
-    color: var(--ink-mid);
-  }
-  .doc-meta span strong { color: var(--ink); font-weight: 500; }
+/* SECTION */
+.section { padding: 0 28px; margin-bottom: 44px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.section-head h2 { font-size: 17px; font-weight: 600; flex: 1; }
+.us { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--light); }
 
-  /* ── PREAMBLE ── */
-  .preamble {
-    margin: 0 28px 36px;
-    background: var(--bg-card);
-    border: 1px solid var(--rule);
-    border-left: 4px solid var(--teal);
-    padding: 16px 20px;
-    font-size: 13.5px;
-    color: var(--ink-mid);
-    line-height: 1.75;
-  }
-  .preamble strong { color: var(--ink); font-weight: 500; }
+/* TAGS */
+.tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+.t-member  { background: #e3edf8; color: #0f3d6e; }
+.t-chair   { background: #ede8f8; color: #2d1a5e; }
+.t-staff   { background: #edf5e3; color: #2d4e10; }
+.t-speaker { background: #faeee8; color: #6b2d0f; }
+.t-program { background: #fef9e5; color: #5c4200; }
+.t-lead    { background: #e3f0f0; color: #0f3d3d; }
+.t-sync    { background: #f0ecf6; color: #3d1a5e; }
+.t-neg     { background: #f2f2f2; color: #444; }
 
-  /* ── ROSTER ── */
-  .roster { padding: 0 28px; margin-bottom: 44px; }
-  .section-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-light);
-    margin-bottom: 10px;
-  }
-  .roster-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 6px;
-  }
-  .roster-row {
-    background: var(--bg-card);
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--blue);
-    padding: 8px 12px;
-  }
-  .roster-name { font-weight: 500; font-size: 13px; }
-  .roster-email {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-mid);
-    margin: 1px 0;
-  }
-  .roster-role { font-size: 11px; color: var(--ink-light); }
+/* TEST CARD — uses native details/summary */
+.card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  margin-bottom: 8px;
+}
+.card details { display: block; }
+.card summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.card summary::-webkit-details-marker { display: none; }
+.card summary::marker { display: none; }
+.card summary:hover { background: var(--bg); }
+.card details[open] > summary { border-bottom: 1px solid var(--rule); }
+.card-num  { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--light); min-width: 26px; flex-shrink: 0; }
+.card-title { font-weight: 500; font-size: 13.5px; flex: 1; }
+.card-rec  { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--light); white-space: nowrap; flex-shrink: 0; }
+.chevron   { font-size: 9px; color: var(--light); flex-shrink: 0; transition: transform 0.18s; }
+.card details[open] .chevron { transform: rotate(180deg); }
 
-  /* ── SECTION ── */
-  .test-section { padding: 0 28px; margin-bottom: 52px; }
-  .test-section-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--ink);
-  }
-  .test-section-header h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; flex: 1; }
-  .us-ref { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); }
+.card-body { padding: 12px 14px 14px; }
 
-  /* ── TAGS ── */
-  .tag {
-    display: inline-block;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    padding: 2px 8px;
-    border-radius: 2px;
-    text-transform: uppercase;
-  }
-  .tag-member  { background: #e3edf8; color: #0f3d6e; }
-  .tag-chair   { background: #ede8f8; color: #2d1a5e; }
-  .tag-staff   { background: #edf5e3; color: #2d4e10; }
-  .tag-speaker { background: #faeee8; color: #6b2d0f; }
-  .tag-program { background: #fef9e5; color: #5c4200; }
-  .tag-lead    { background: #e3f0f0; color: #0f3d3d; }
-  .tag-sync    { background: #f0ecf6; color: #3d1a5e; }
-  .tag-neg     { background: #f2f2f2; color: #444; }
+/* RECORD BOX */
+.rec-box {
+  background: var(--code);
+  border: 1px solid var(--rule);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.rec-box-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 5px;
+}
+.rec-box table { width: 100%; border-collapse: collapse; }
+.rec-box td { padding: 2px 0; font-size: 12px; vertical-align: top; }
+.rec-box td:first-child { color: var(--mid); min-width: 80px; }
+.rec-box td:last-child  { font-family: 'IBM Plex Mono', monospace; font-weight: 500; }
 
-  /* ── TEST CARD ── */
-  .test-card { background: var(--bg-card); border: 1px solid var(--rule); margin-bottom: 12px; }
-  .test-card-header {
-    padding: 13px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: default;
-    
-    transition: background 0.12s;
-  }
-  .test-card-header:hover { background: #f7f6f2; }
-  .test-card-header.open { border-bottom: 1px solid var(--rule); }
-  .test-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); min-width: 28px; }
-  .test-title { font-weight: 500; font-size: 14.5px; flex: 1; }
-  .test-record-ref { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); white-space: nowrap; }
-  .chevron { font-size: 9px; color: var(--ink-light); margin-left: 4px; transition: transform 0.18s; }
-  .chevron.open { transform: rotate(180deg); }
-  .test-card-body { display: none; padding: 0 16px 16px; }
-  .test-card-body.open { display: block; }
+/* CALLOUT */
+.callout {
+  border-left: 3px solid var(--yellow);
+  background: #fef9e5;
+  color: #7a6200;
+  padding: 5px 10px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
 
-  /* ── RECORD BOX ── */
-  .record-box {
-    background: var(--bg-code);
-    border: 1px solid var(--rule);
-    padding: 9px 13px;
-    margin: 12px 0;
-    font-size: 12.5px;
-  }
-  .rb-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-light);
-    margin-bottom: 5px;
-  }
-  .record-box table { width: 100%; border-collapse: collapse; }
-  .record-box td { padding: 2px 0; vertical-align: top; }
-  .record-box td:first-child { color: var(--ink-mid); min-width: 100px; font-size: 12px; }
-  .record-box td:last-child { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; }
+/* STEPS */
+.steps { }
+.step {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 0 10px;
+}
+.step-n {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--light);
+  text-align: right;
+  padding-top: 10px;
+}
+.step-body {
+  border-top: 1px solid var(--rule);
+  padding: 8px 0 4px;
+}
+.step:first-child .step-body { border-top: none; }
+.step-action { font-size: 13px; margin-bottom: 3px; }
+.step-action strong { font-weight: 500; }
+.step-field {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--mid);
+  margin: 3px 0;
+}
+.ok {
+  border-left: 3px solid var(--teal);
+  background: #eaf4f5;
+  color: #2d6b72;
+  padding: 4px 9px;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.ok strong { font-weight: 600; }
+.no {
+  border-left: 3px solid var(--orange);
+  background: #fdf0eb;
+  color: #8a3518;
+  padding: 4px 9px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.no strong { font-weight: 600; }
 
-  /* ── STEPS ── */
-  .steps { margin-top: 12px; }
-  .step { display: grid; grid-template-columns: 26px 1fr; gap: 0 10px; margin-bottom: 0; }
-  .step-n { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); padding-top: 12px; text-align: right; }
-  .step-content { border-top: 1px solid var(--rule); padding: 10px 0 4px; }
-  .step:first-child .step-content { border-top: none; }
-  .step-action { font-size: 13.5px; margin-bottom: 4px; }
-  .step-action strong { font-weight: 500; }
-  .step-field { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-mid); margin: 3px 0; }
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  background: var(--code);
+  border: 1px solid var(--rule);
+  padding: 1px 4px;
+}
 
-  .expect, .expect-neg, .note {
-    margin: 6px 0 0;
-    padding: 5px 10px;
-    font-size: 12.5px;
-    border-left: 3px solid;
-  }
-  .expect     { background: var(--expect-bg); color: var(--expect-c); border-color: var(--expect-bar); }
-  .expect-neg { background: var(--neg-bg);    color: var(--neg-c);    border-color: var(--neg-bar); }
-  .note       { background: var(--warn-bg);   color: var(--warn-c);   border-color: var(--warn-bar); }
-  .expect strong, .expect-neg strong, .note strong { font-weight: 600; }
-
-  code {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11.5px;
-    background: var(--bg-code);
-    padding: 1px 5px;
-    border: 1px solid var(--rule);
-  }
-
-  /* ── REVIEWER ROWS ── */
-  
-  
-  
-  
-  
-
-  
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  hr.section-rule { border: none; border-top: 1px solid var(--rule); margin: 0 28px 36px; }
-
-  
-    .test-card-body { display: block !important; }
-    
-    
-  }
+/* FOOTER NOTE */
+.footer-note {
+  margin: 0 28px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--teal);
+  background: var(--white);
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--mid);
+}
+.footer-note strong { color: var(--ink); font-weight: 500; }
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
-<div class="doc-header">
+<div class="header">
   <div class="eyebrow">TEC Canada · Upzoids · Sprint 2</div>
-  <h1>Integration &amp; Field Logic Testing Plan</h1>
-  <div class="doc-meta">
+  <h1>Integration &amp; Field Logic — Test Cases</h1>
+  <div class="meta">
     <span><strong>Environment:</strong> D365 Sandbox ↔ HubSpot Sandbox</span>
     <span><strong>Stories:</strong> US-37–41, 47–50, 53, 55, 56, 64, 65, 67–69, 71, 74 · Bug-75</span>
     <span><strong>Reviewers:</strong> Vivian · Ryan</span>
-    <span><strong>Cleanup key:</strong> Last name = TEST on all synthetic records</span>
+    <span><strong>Cleanup:</strong> Delete all Last Name = TEST after testing</span>
   </div>
-</div>
-
-<div class="preamble">
-  <strong>Before you begin:</strong> All tests run in sandbox only. Confirm the D365 ↔ HubSpot sync connector is active. Allow a few minutes between a D365 field change and checking HubSpot — up to ~10 minutes is acceptable. Each step has two reviewer rows: <strong>Vivian</strong> and <strong>Ryan</strong> can mark results independently and asynchronously. Results auto-save to GitHub after each interaction. Clicking an active Pass or Fail button again clears it back to null. After all tests are complete, bulk-delete all records with Last Name = TEST from both systems.
 </div>
 
 <!-- ROSTER -->
 <div class="roster">
-  <div class="section-label">Synthetic Test Records — create all before testing begins</div>
+  <div class="roster-label">Synthetic Test Records</div>
   <div class="roster-grid">
-    <div class="roster-row"><span class="roster-name">Margaret TEST</span><span class="roster-email">margaret.test-rpfro2l5@testrecord.invalid</span><span class="roster-role">Member full funnel</span></div>
-    <div class="roster-row"><span class="roster-name">Douglas TEST</span><span class="roster-email">douglas.test-rmsflpgm@testrecord.invalid</span><span class="roster-role">Member soft funnel exit</span></div>
-    <div class="roster-row"><span class="roster-name">Patricia TEST</span><span class="roster-email">patricia.test-go2svist@testrecord.invalid</span><span class="roster-role">Member hard funnel exit</span></div>
-    <div class="roster-row"><span class="roster-name">Leonard TEST</span><span class="roster-email">leonard.test-bkp7yxy6@testrecord.invalid</span><span class="roster-role">Member priority conflict</span></div>
-    <div class="roster-row"><span class="roster-name">Sylvia TEST</span><span class="roster-email">sylvia.test-hinrlpn1@testrecord.invalid</span><span class="roster-role">Chair full funnel</span></div>
-    <div class="roster-row"><span class="roster-name">Reginald TEST</span><span class="roster-email">reginald.test-66aljy1y@testrecord.invalid</span><span class="roster-role">Chair soft funnel exit</span></div>
-    <div class="roster-row"><span class="roster-name">Constance TEST</span><span class="roster-email">constance.test-azhuq6tw@testrecord.invalid</span><span class="roster-role">Chair hard funnel exit</span></div>
-    <div class="roster-row"><span class="roster-name">Wallace TEST</span><span class="roster-email">wallace.test-rg2zktfc@testrecord.invalid</span><span class="roster-role">Staff only</span></div>
-    <div class="roster-row"><span class="roster-name">Harriet TEST</span><span class="roster-email">harriet.test-8fzxw58d@testrecord.invalid</span><span class="roster-role">Staff + Member co-existence</span></div>
-    <div class="roster-row"><span class="roster-name">Theodore TEST</span><span class="roster-email">theodore.test-sijyqlry@testrecord.invalid</span><span class="roster-role">Speaker — active path</span></div>
-    <div class="roster-row"><span class="roster-name">Rosalind TEST</span><span class="roster-email">rosalind.test-z9dl5ugp@testrecord.invalid</span><span class="roster-role">Speaker — inactive path</span></div>
-    <div class="roster-row"><span class="roster-name">Archibald TEST</span><span class="roster-email">archibald.test-b0tdqedw@testrecord.invalid</span><span class="roster-role">Speaker — vetting edge cases / Bug 75</span></div>
-    <div class="roster-row"><span class="roster-name">Millicent TEST</span><span class="roster-email">millicent.test-17hlpimv@testrecord.invalid</span><span class="roster-role">Program Type infrastructure</span></div>
-    <div class="roster-row"><span class="roster-name">Cornelius TEST</span><span class="roster-email">cornelius.test-46hvngld@testrecord.invalid</span><span class="roster-role">Program Fit sync</span></div>
-    <div class="roster-row"><span class="roster-name">Evangeline TEST</span><span class="roster-email">evangeline.test-0t7dlupk@testrecord.invalid</span><span class="roster-role">Initial Conversation Date sync</span></div>
-    <div class="roster-row"><span class="roster-name">Mortimer TEST</span><span class="roster-email">mortimer.test-tsute2dy@testrecord.invalid</span><span class="roster-role">Lead Source fields</span></div>
-    <div class="roster-row"><span class="roster-name">Clementine TEST</span><span class="roster-email">clementine.test-dsalc81v@testrecord.invalid</span><span class="roster-role">Waiting For Response</span></div>
-    <div class="roster-row"><span class="roster-name">Barnaby TEST</span><span class="roster-email">barnaby.test-4z50uq9t@testrecord.invalid</span><span class="roster-role">Bug 75 regression</span></div>
-    <div class="roster-row"><span class="roster-name">Winifred TEST</span><span class="roster-email">winifred.test-kb7caaxl@testrecord.invalid</span><span class="roster-role">Building Chair negative test</span></div>
-    <div class="roster-row"><span class="roster-name">Thaddeus TEST</span><span class="roster-email">thaddeus.test-52naysgx@testrecord.invalid</span><span class="roster-role">HubSpot active list validation</span></div>
+    <div class="roster-card"><span class="rname">Margaret TEST</span><span class="remail">margaret.test-rpfro2l5@testrecord.invalid</span><span class="rrole">Member full funnel</span></div>
+    <div class="roster-card"><span class="rname">Douglas TEST</span><span class="remail">douglas.test-rmsflpgm@testrecord.invalid</span><span class="rrole">Member soft funnel exit</span></div>
+    <div class="roster-card"><span class="rname">Patricia TEST</span><span class="remail">patricia.test-go2svist@testrecord.invalid</span><span class="rrole">Member hard funnel exit</span></div>
+    <div class="roster-card"><span class="rname">Leonard TEST</span><span class="remail">leonard.test-bkp7yxy6@testrecord.invalid</span><span class="rrole">Member priority conflict</span></div>
+    <div class="roster-card"><span class="rname">Sylvia TEST</span><span class="remail">sylvia.test-hinrlpn1@testrecord.invalid</span><span class="rrole">Chair full funnel</span></div>
+    <div class="roster-card"><span class="rname">Reginald TEST</span><span class="remail">reginald.test-66aljy1y@testrecord.invalid</span><span class="rrole">Chair soft funnel exit</span></div>
+    <div class="roster-card"><span class="rname">Constance TEST</span><span class="remail">constance.test-azhuq6tw@testrecord.invalid</span><span class="rrole">Chair hard funnel exit</span></div>
+    <div class="roster-card"><span class="rname">Wallace TEST</span><span class="remail">wallace.test-rg2zktfc@testrecord.invalid</span><span class="rrole">Staff only</span></div>
+    <div class="roster-card"><span class="rname">Harriet TEST</span><span class="remail">harriet.test-8fzxw58d@testrecord.invalid</span><span class="rrole">Staff + Member co-existence</span></div>
+    <div class="roster-card"><span class="rname">Theodore TEST</span><span class="remail">theodore.test-sijyqlry@testrecord.invalid</span><span class="rrole">Speaker — active path</span></div>
+    <div class="roster-card"><span class="rname">Rosalind TEST</span><span class="remail">rosalind.test-z9dl5ugp@testrecord.invalid</span><span class="rrole">Speaker — inactive path</span></div>
+    <div class="roster-card"><span class="rname">Archibald TEST</span><span class="remail">archibald.test-b0tdqedw@testrecord.invalid</span><span class="rrole">Speaker vetting / Bug 75</span></div>
+    <div class="roster-card"><span class="rname">Millicent TEST</span><span class="remail">millicent.test-17hlpimv@testrecord.invalid</span><span class="rrole">Program Type infrastructure</span></div>
+    <div class="roster-card"><span class="rname">Cornelius TEST</span><span class="remail">cornelius.test-46hvngld@testrecord.invalid</span><span class="rrole">Program Fit sync</span></div>
+    <div class="roster-card"><span class="rname">Evangeline TEST</span><span class="remail">evangeline.test-0t7dlupk@testrecord.invalid</span><span class="rrole">Initial Conversation Date sync</span></div>
+    <div class="roster-card"><span class="rname">Mortimer TEST</span><span class="remail">mortimer.test-tsute2dy@testrecord.invalid</span><span class="rrole">Lead Source fields</span></div>
+    <div class="roster-card"><span class="rname">Clementine TEST</span><span class="remail">clementine.test-dsalc81v@testrecord.invalid</span><span class="rrole">Waiting For Response</span></div>
+    <div class="roster-card"><span class="rname">Winifred TEST</span><span class="remail">winifred.test-kb7caaxl@testrecord.invalid</span><span class="rrole">Building Chair negative test</span></div>
   </div>
 </div>
 
-<hr class="section-rule">
+<hr class="divider">
 
-<!-- ═══════════════════════════ SECTION 1: MEMBER ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header">
+<!-- ═══════════ SECTION 1: MEMBER ═══════════ -->
+<div class="section">
+  <div class="section-head">
     <h2>1 — Member Engagement Status</h2>
-    <span class="us-ref">US-37, US-67</span>
-    <span class="tag tag-member">Member</span>
+    <span class="us">US-37, US-67</span>
+    <span class="tag t-member">Member</span>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">1.1</span>
-      <span class="test-title">Full funnel: Lead → Former Member</span>
-      <span class="test-record-ref">Margaret TEST</span>
-      <span class="chevron">▾</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Margaret TEST</td></tr><tr><td>Email</td><td>margaret.test-rpfro2l5@testrecord.invalid</td></tr><tr><td>Create in</td><td>D365 Leads + Contact</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong> Set "Created On" = today. Leave Status Reason blank.</div><div class="expect">✓ Member Engagement Status = <strong>Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong> Find Margaret TEST in HubSpot sandbox after sync cycle.</div><div class="expect">✓ HubSpot contact exists. Member Engagement Status = <strong>Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Qualify the lead.</strong> Status Reason = "Qualified". Leave Initial Conversation Date null.</div><div class="expect">✓ Member Engagement Status = <strong>Qualified Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Book initial conversation.</strong> Write today into Initial Conversation Date on Member Recruitments. Leave Chair Intro Date null.</div><div class="step-field">Member Recruitments.Initial Conversation Date → today</div><div class="expect">✓ Member Engagement Status = <strong>Sales Accepted Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Complete chair intro.</strong> Write today into Chair Intro Date. Leave Contract Signed Date null.</div><div class="step-field">Member Recruitments.Chair Intro Date → today</div><div class="expect">✓ Member Engagement Status = <strong>Sales Qualified Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">6</span><div class="step-content"><div class="step-action"><strong>Create Membership record.</strong> Status = Pending, Start Date = null.</div><div class="expect">✓ Member Engagement Status = <strong>Pending Member</strong></div></div></div>
-        <div class="step"><span class="step-n">7</span><div class="step-content"><div class="step-action"><strong>Set future start date.</strong> Status stays Pending. Start Date = future date.</div><div class="expect">✓ Member Engagement Status = <strong>Starting Member</strong></div></div></div>
-        <div class="step"><span class="step-n">8</span><div class="step-content"><div class="step-action"><strong>Activate membership.</strong> Membership Status = Active.</div><div class="expect">✓ Member Engagement Status = <strong>Active Member</strong></div></div></div>
-        <div class="step"><span class="step-n">9</span><div class="step-content"><div class="step-action"><strong>End the membership.</strong> Membership End Date = past date.</div><div class="expect">✓ Member Engagement Status = <strong>Former Member</strong></div></div></div>
-        <div class="step"><span class="step-n">10</span><div class="step-content"><div class="step-action"><strong>Final HubSpot check.</strong> Confirm HubSpot reflects Former Member as final state.</div><div class="expect">✓ HubSpot Member Engagement Status = <strong>Former Member</strong></div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">1.1</span>
+        <span class="card-title">Full funnel: Lead → Former Member</span>
+        <span class="card-rec">Margaret TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Margaret TEST</td></tr><tr><td>Email</td><td>margaret.test-rpfro2l5@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Lead record.</strong> Created On = today. Status Reason = blank.</div><div class="ok">✓ Member Engagement Status = <strong>Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Verify HubSpot sync.</strong> Find Margaret TEST in HubSpot sandbox.</div><div class="ok">✓ Contact exists in HubSpot. Member Engagement Status = <strong>Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Qualify the lead.</strong> Status Reason = "Qualified". Initial Conversation Date on Member Recruitments = null.</div><div class="ok">✓ Member Engagement Status = <strong>Qualified Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Book initial conversation.</strong> Initial Conversation Date on Member Recruitments = today. Chair Intro Date = null.</div><div class="step-field">Member Recruitments.Initial Conversation Date → today</div><div class="ok">✓ Member Engagement Status = <strong>Sales Accepted Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">5</span><div class="step-body"><div class="step-action"><strong>Complete chair intro.</strong> Chair Intro Date = today. Contract Signed Date = null.</div><div class="step-field">Member Recruitments.Chair Intro Date → today</div><div class="ok">✓ Member Engagement Status = <strong>Sales Qualified Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">6</span><div class="step-body"><div class="step-action"><strong>Create Membership record.</strong> Status = Pending, Start Date = null.</div><div class="ok">✓ Member Engagement Status = <strong>Pending Member</strong></div></div></div>
+          <div class="step"><span class="step-n">7</span><div class="step-body"><div class="step-action"><strong>Set a future start date.</strong> Status stays Pending. Start Date = future date.</div><div class="ok">✓ Member Engagement Status = <strong>Starting Member</strong></div></div></div>
+          <div class="step"><span class="step-n">8</span><div class="step-body"><div class="step-action"><strong>Activate membership.</strong> Membership Status = Active.</div><div class="ok">✓ Member Engagement Status = <strong>Active Member</strong></div></div></div>
+          <div class="step"><span class="step-n">9</span><div class="step-body"><div class="step-action"><strong>End the membership.</strong> Membership End Date = past date.</div><div class="ok">✓ Member Engagement Status = <strong>Former Member</strong></div></div></div>
+          <div class="step"><span class="step-n">10</span><div class="step-body"><div class="step-action"><strong>Final HubSpot check.</strong></div><div class="ok">✓ HubSpot Member Engagement Status = <strong>Former Member</strong></div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">1.2</span><span class="test-title">Soft Funnel Exit — Lead disqualification</span><span class="test-record-ref">Douglas TEST</span><span class="chevron">▾</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Douglas TEST</td></tr><tr><td>Email</td><td>douglas.test-rmsflpgm@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong> Leave Status Reason blank.</div><div class="expect">✓ Member Engagement Status = <strong>Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set SFE Status Reason on Lead.</strong> Use one of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Soft Funnel Exit</strong></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Test Recruitment path.</strong> Reset Lead, qualify, create Member Recruitment. Set Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Chair Not Interested</code>, <code>No Group/Chair Available</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Soft Funnel Exit</strong> (via Recruitment path)</div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">1.2</span>
+        <span class="card-title">Soft Funnel Exit — Lead disqualification</span>
+        <span class="card-rec">Douglas TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Douglas TEST</td></tr><tr><td>Email</td><td>douglas.test-rmsflpgm@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Lead record.</strong> Status Reason = blank.</div><div class="ok">✓ Member Engagement Status = <strong>Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Set SFE Status Reason on Lead.</strong> One of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="ok">✓ Member Engagement Status = <strong>Soft Funnel Exit</strong></div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Test Recruitment path.</strong> Reset, qualify, create Member Recruitment. Set Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Chair Not Interested</code>, <code>No Group/Chair Available</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>.</div><div class="ok">✓ Member Engagement Status = <strong>Soft Funnel Exit</strong> (via Recruitment path)</div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="ok">✓ HubSpot Member Engagement Status = <strong>Soft Funnel Exit</strong></div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">1.3</span><span class="test-title">Hard Funnel Exit</span><span class="test-record-ref">Patricia TEST</span><span class="chevron">▾</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Patricia TEST</td></tr><tr><td>Email</td><td>patricia.test-go2svist@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead. Set HFE Status Reason.</strong> Use one of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Hard Funnel Exit</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Recruitment path.</strong> Qualify, create Member Recruitment. Set Recruitment Status Reason to one of: <code>Deceased</code>, <code>Lost to Competition</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Hard Funnel Exit</strong> (via Recruitment path)</div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">1.3</span>
+        <span class="card-title">Hard Funnel Exit</span>
+        <span class="card-rec">Patricia TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Patricia TEST</td></tr><tr><td>Email</td><td>patricia.test-go2svist@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Lead. Set HFE Status Reason.</strong> One of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="ok">✓ Member Engagement Status = <strong>Hard Funnel Exit</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Test Recruitment path.</strong> Qualify, create Member Recruitment. Set Recruitment Status Reason to one of: <code>Deceased</code>, <code>Lost to Competition</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="ok">✓ Member Engagement Status = <strong>Hard Funnel Exit</strong> (via Recruitment path)</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">1.4</span><span class="test-title">Priority conflict: SQL wins over Soft Funnel Exit</span><span class="test-record-ref">Leonard TEST</span><span class="chevron">▾</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Leonard TEST</td></tr><tr><td>Email</td><td>leonard.test-bkp7yxy6@testrecord.invalid</td></tr></table></div>
-      <div class="note">Verifies top-to-bottom priority rule. SQL ranks above Soft Funnel Exit.</div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set up SQL conditions.</strong> Qualify, create Member Recruitment, write Chair Intro Date = today. Leave Contract Signed Date null.</div><div class="expect">✓ Member Engagement Status = <strong>Sales Qualified Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Add SFE condition simultaneously.</strong> Set Lead Status Reason = <code>Pre-Revenue</code>.</div><div class="expect">✓ Member Engagement Status still = <strong>Sales Qualified Lead</strong>. SQL wins.</div><div class="expect-neg">✗ Fail if status shows Soft Funnel Exit instead of SQL.</div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">1.4</span>
+        <span class="card-title">Priority conflict: SQL wins over Soft Funnel Exit</span>
+        <span class="card-rec">Leonard TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Leonard TEST</td></tr><tr><td>Email</td><td>leonard.test-bkp7yxy6@testrecord.invalid</td></tr></table></div>
+        <div class="callout">Verifies top-to-bottom priority rule. SQL ranks above Soft Funnel Exit in evaluation order.</div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Set up SQL conditions.</strong> Qualify, create Member Recruitment, Chair Intro Date = today. Contract Signed Date = null.</div><div class="ok">✓ Member Engagement Status = <strong>Sales Qualified Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Add simultaneous SFE condition.</strong> Set Lead Status Reason = <code>Pre-Revenue</code>.</div><div class="ok">✓ Member Engagement Status still = <strong>Sales Qualified Lead</strong> — SQL wins</div><div class="no">✗ Fail if status shows Soft Funnel Exit instead of SQL</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 </div>
 
-<!-- ═══════════════════════════ SECTION 2: CHAIR ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header">
-    <h2>2 — Chair Engagement Status</h2><span class="us-ref">US-38, US-68</span><span class="tag tag-chair">Chair</span>
+<!-- ═══════════ SECTION 2: CHAIR ═══════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>2 — Chair Engagement Status</h2>
+    <span class="us">US-38, US-68</span>
+    <span class="tag t-chair">Chair</span>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">2.1</span><span class="test-title">Full funnel: Lead → Active Chair</span><span class="test-record-ref">Sylvia TEST</span><span class="chevron">▾</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Sylvia TEST</td></tr><tr><td>Email</td><td>sylvia.test-hinrlpn1@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead.</strong> Status Reason = non-Qualified.</div><div class="expect">✓ Chair Engagement Status = <strong>Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Qualify the lead.</strong> Status Reason = "Qualified". First Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>Qualified Lead</strong></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>First call.</strong> First Call Date = today. Second Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>1st Call</strong></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Second call.</strong> Second Call Date = today. Leadership Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>2nd Call</strong></div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Leadership team call.</strong> Leadership Call Date = today. Management Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>Leadership Team Call</strong></div></div></div>
-        <div class="step"><span class="step-n">6</span><div class="step-content"><div class="step-action"><strong>Support team call.</strong> Management Call Date = today. Contract Effective Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>Support Team Call</strong></div></div></div>
-        <div class="step"><span class="step-n">7</span><div class="step-content"><div class="step-action"><strong>Sign the chair.</strong> Contract Effective Date = today.</div><div class="expect">✓ Chair Engagement Status = <strong>Signed Customer</strong></div></div></div>
-        <div class="step"><span class="step-n">8</span><div class="step-content"><div class="step-action"><strong>Assign to an Active Group.</strong> Create group membership where Group Status = Active.</div><div class="expect">✓ Chair Engagement Status = <strong>Active Chair</strong></div></div></div>
-        <div class="step"><span class="step-n">9</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot Chair Engagement Status = <strong>Active Chair</strong></div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">2.1</span>
+        <span class="card-title">Full funnel: Lead → Active Chair</span>
+        <span class="card-rec">Sylvia TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Sylvia TEST</td></tr><tr><td>Email</td><td>sylvia.test-hinrlpn1@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Lead.</strong> Status Reason = non-Qualified.</div><div class="ok">✓ Chair Engagement Status = <strong>Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Qualify.</strong> Status Reason = "Qualified". First Call Date on Chair Recruitments = null.</div><div class="ok">✓ Chair Engagement Status = <strong>Qualified Lead</strong></div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>First call.</strong> First Call Date = today. Second Call Date = null.</div><div class="ok">✓ Chair Engagement Status = <strong>1st Call</strong></div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Second call.</strong> Second Call Date = today. Leadership Call Date = null.</div><div class="ok">✓ Chair Engagement Status = <strong>2nd Call</strong></div></div></div>
+          <div class="step"><span class="step-n">5</span><div class="step-body"><div class="step-action"><strong>Leadership team call.</strong> Leadership Call Date = today. Management Call Date = null.</div><div class="ok">✓ Chair Engagement Status = <strong>Leadership Team Call</strong></div></div></div>
+          <div class="step"><span class="step-n">6</span><div class="step-body"><div class="step-action"><strong>Support team call.</strong> Management Call Date = today. Contract Effective Date = null.</div><div class="ok">✓ Chair Engagement Status = <strong>Support Team Call</strong></div></div></div>
+          <div class="step"><span class="step-n">7</span><div class="step-body"><div class="step-action"><strong>Sign the chair.</strong> Contract Effective Date = today.</div><div class="ok">✓ Chair Engagement Status = <strong>Signed Customer</strong></div></div></div>
+          <div class="step"><span class="step-n">8</span><div class="step-body"><div class="step-action"><strong>Assign to an Active Group.</strong> Create group membership where Group Status = Active.</div><div class="ok">✓ Chair Engagement Status = <strong>Active Chair</strong></div></div></div>
+          <div class="step"><span class="step-n">9</span><div class="step-body"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="ok">✓ HubSpot Chair Engagement Status = <strong>Active Chair</strong></div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">2.2</span><span class="test-title">Soft Funnel Exit (Chair)</span><span class="test-record-ref">Reginald TEST</span><span class="chevron">▾</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Reginald TEST</td></tr><tr><td>Email</td><td>reginald.test-66aljy1y@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set SFE Status Reason on Lead.</strong> One of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Soft Funnel Exit</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Qualify, create Chair Recruitment. Set Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Commitment Fees Issue</code>, <code>Financial Runway</code>, <code>Ghosting</code>, <code>Not Interested in BD</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>, <code>Timing Issue</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Soft Funnel Exit</strong></div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">2.2</span>
+        <span class="card-title">Soft Funnel Exit (Chair)</span>
+        <span class="card-rec">Reginald TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Reginald TEST</td></tr><tr><td>Email</td><td>reginald.test-66aljy1y@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Set SFE Status Reason on Lead.</strong> One of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="ok">✓ Chair Engagement Status = <strong>Soft Funnel Exit</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Qualify, create Chair Recruitment. Set Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Commitment Fees Issue</code>, <code>Financial Runway</code>, <code>Ghosting</code>, <code>Not Interested in BD</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>, <code>Timing Issue</code>.</div><div class="ok">✓ Chair Engagement Status = <strong>Soft Funnel Exit</strong></div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">2.3</span><span class="test-title">Hard Funnel Exit (Chair)</span><span class="test-record-ref">Constance TEST</span><span class="chevron">▾</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Constance TEST</td></tr><tr><td>Email</td><td>constance.test-azhuq6tw@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set HFE Status Reason on Lead.</strong> One of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Hard Funnel Exit</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Set Recruitment Status Reason to one of: <code>BPC/Leadership Not Interested</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Hard Funnel Exit</strong></div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">2.3</span>
+        <span class="card-title">Hard Funnel Exit (Chair)</span>
+        <span class="card-rec">Constance TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Constance TEST</td></tr><tr><td>Email</td><td>constance.test-azhuq6tw@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Set HFE Status Reason on Lead.</strong> One of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="ok">✓ Chair Engagement Status = <strong>Hard Funnel Exit</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Set Recruitment Status Reason to one of: <code>BPC/Leadership Not Interested</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="ok">✓ Chair Engagement Status = <strong>Hard Funnel Exit</strong></div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 
-  <div class="test-card">
-    <div class="test-card-header">
-      <span class="test-num">2.4</span><span class="test-title">Negative: "Building Chair" must not appear</span><span class="test-record-ref">Winifred TEST</span><span class="chevron">▾</span>
-      <span class="tag tag-neg" style="margin-left:4px">Negative</span>
-    </div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Winifred TEST</td></tr><tr><td>Email</td><td>winifred.test-kb7caaxl@testrecord.invalid</td></tr></table></div>
-      <div class="note">Building Chair was removed — absorbed into Active Chair. Pending-group chairs should land on Active Chair.</div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Check Chair Engagement Status picklist in D365.</strong></div><div class="expect-neg">✗ "Building Chair" must NOT appear as a selectable value.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Sign Winifred as a chair. Assign only to a Pending group.</strong></div><div class="expect">✓ Chair Engagement Status = <strong>Active Chair</strong></div><div class="expect-neg">✗ Fail if "Building Chair" or blank.</div></div></div>
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">2.4</span>
+        <span class="card-title">Negative: "Building Chair" must not appear</span>
+        <span class="card-rec">Winifred TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Winifred TEST</td></tr><tr><td>Email</td><td>winifred.test-kb7caaxl@testrecord.invalid</td></tr></table></div>
+        <div class="callout">Building Chair was removed during development — absorbed into Active Chair. Pending-group chairs must land on Active Chair.</div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Open Chair Engagement Status picklist in D365. Review all values.</strong></div><div class="no">✗ "Building Chair" must NOT appear as a selectable value</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Sign Winifred as a chair. Assign only to a Pending group.</strong></div><div class="ok">✓ Chair Engagement Status = <strong>Active Chair</strong></div><div class="no">✗ Fail if "Building Chair" or blank</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 </div>
 
-<!-- ═══════════════════════════ SECTION 3: STAFF ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header"><h2>3 — Staff Status</h2><span class="us-ref">US-39, US-69</span><span class="tag tag-staff">Staff</span></div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">3.1</span><span class="test-title">Staff Status logic and HubSpot sync</span><span class="test-record-ref">Wallace TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Wallace TEST</td></tr><tr><td>Email</td><td>wallace.test-rg2zktfc@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Wallace TEST, no memberships.</strong></div><div class="expect">✓ Staff Status = <strong>No / unchecked</strong> (default)</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create Membership.</strong> Program = Staff, Status = Active.</div><div class="expect">✓ Staff Status = <strong>Yes / checked</strong></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot "Staff Status" = <strong>Staff</strong></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Deactivate Staff membership.</strong> Membership Status = Inactive.</div><div class="expect">✓ Staff Status = <strong>No</strong>. HubSpot clears to null.</div></div></div>
-      </div>
-    </div>
+<!-- ═══════════ SECTION 3: STAFF ═══════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>3 — Staff Status</h2>
+    <span class="us">US-39, US-69</span>
+    <span class="tag t-staff">Staff</span>
   </div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">3.2</span><span class="test-title">Staff + Member co-existence — fields populate independently</span><span class="test-record-ref">Harriet TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Harriet TEST</td></tr><tr><td>Email</td><td>harriet.test-8fzxw58d@testrecord.invalid</td></tr></table></div>
-      <div class="note">A TEC staff member can also hold a member-type membership. Both fields must reflect their logic simultaneously without overwriting each other.</div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Harriet TEST. Add Staff membership.</strong> Program = Staff, Status = Active.</div><div class="expect">✓ Staff Status = <strong>Yes</strong>. Member Engagement Status = null (no Lead yet).</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create a Lead record for Harriet.</strong> Leave Status Reason blank.</div><div class="expect">✓ Member Engagement Status = <strong>Lead</strong>. Staff Status remains <strong>Yes</strong>. Both present simultaneously.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Add a member-type membership.</strong> Non-Staff program (Is Member = Yes), Status = Active.</div><div class="expect">✓ Staff Status = <strong>Yes</strong>. Member Engagement Status = <strong>Active Member</strong>. Neither overwrites the other.</div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Verify both fields in HubSpot.</strong></div><div class="expect">✓ HubSpot: Staff Status = <strong>Staff</strong> AND Member Engagement Status = <strong>Active Member</strong></div></div></div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">3.1</span>
+        <span class="card-title">Staff Status logic and HubSpot sync</span>
+        <span class="card-rec">Wallace TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Wallace TEST</td></tr><tr><td>Email</td><td>wallace.test-rg2zktfc@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Wallace TEST with no memberships.</strong></div><div class="ok">✓ Staff Status = <strong>No / unchecked</strong> (default)</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Create Membership.</strong> Program = Staff, Status = Active.</div><div class="ok">✓ Staff Status = <strong>Yes / checked</strong></div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="ok">✓ HubSpot "Staff Status" property = <strong>Staff</strong></div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Deactivate the Staff membership.</strong> Membership Status = Inactive.</div><div class="ok">✓ Staff Status = <strong>No</strong>. HubSpot clears to null.</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">3.2</span>
+        <span class="card-title">Staff + Member co-existence — fields populate independently</span>
+        <span class="card-rec">Harriet TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Harriet TEST</td></tr><tr><td>Email</td><td>harriet.test-8fzxw58d@testrecord.invalid</td></tr></table></div>
+        <div class="callout">A TEC staff member can also hold a member-type membership. Both fields must populate simultaneously without overwriting each other.</div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Harriet TEST. Add Staff membership.</strong> Program = Staff, Status = Active.</div><div class="ok">✓ Staff Status = <strong>Yes</strong>. Member Engagement Status = null (no Lead yet)</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Create a Lead record for Harriet.</strong> Status Reason = blank.</div><div class="ok">✓ Member Engagement Status = <strong>Lead</strong>. Staff Status remains <strong>Yes</strong>.</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Add a member-type membership.</strong> Non-Staff program (Is Member = Yes), Status = Active.</div><div class="ok">✓ Staff Status = <strong>Yes</strong>. Member Engagement Status = <strong>Active Member</strong>. Neither overwrites the other.</div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Verify both fields in HubSpot.</strong></div><div class="ok">✓ HubSpot: Staff Status = <strong>Staff</strong> AND Member Engagement Status = <strong>Active Member</strong></div></div></div>
+        </div>
+      </div>
+    </details>
   </div>
 </div>
 
-<!-- ═══════════════════════════ SECTION 4: SPEAKER ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header"><h2>4 — Speaker Status &amp; Vetting Status</h2><span class="us-ref">US-64, US-65, US-71 · Bug-75</span><span class="tag tag-speaker">Speaker</span></div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">4.1</span><span class="test-title">Speaker Status — Active path</span><span class="test-record-ref">Theodore TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Theodore TEST</td></tr><tr><td>Email</td><td>theodore.test-sijyqlry@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Theodore TEST. No memberships.</strong></div><div class="expect">✓ Speaker Status = <strong>blank</strong>. Vetting Status = <strong>blank</strong>.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Add Active speaker membership.</strong> Program where Is Speaker = Yes. Status = Active. Vetting Status = blank.</div><div class="expect">✓ Speaker Status = <strong>blank</strong> (vetting not complete yet)</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Set Vetting Status = Vetting In Progress.</strong></div><div class="expect">✓ Speaker Status = <strong>blank</strong> (In Progress does not activate)</div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Set Vetting Status = Vetting Complete.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong>. Refresh page if not immediate — known Dataverse behavior.</div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot Speaker Status = <strong>Active</strong></div></div></div>
-      </div>
-    </div>
+<!-- ═══════════ SECTION 4: SPEAKER ═══════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>4 — Speaker Status &amp; Vetting Status</h2>
+    <span class="us">US-64, US-65, US-71 · Bug-75</span>
+    <span class="tag t-speaker">Speaker</span>
   </div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">4.2</span><span class="test-title">Speaker Status — Inactive path</span><span class="test-record-ref">Rosalind TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Rosalind TEST</td></tr><tr><td>Email</td><td>rosalind.test-z9dl5ugp@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Active speaker membership + Vetting Status = Vetting Complete.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Deactivate speaker membership.</strong> Status = Inactive.</div><div class="expect">✓ Speaker Status = <strong>Inactive</strong></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot Speaker Status = <strong>Inactive</strong></div></div></div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">4.1</span>
+        <span class="card-title">Speaker Status — Active path</span>
+        <span class="card-rec">Theodore TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Theodore TEST</td></tr><tr><td>Email</td><td>theodore.test-sijyqlry@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Theodore TEST. No memberships.</strong></div><div class="ok">✓ Speaker Status = <strong>blank</strong>. Vetting Status = <strong>blank</strong>.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Add Active speaker membership.</strong> Program where Is Speaker = Yes. Status = Active. Vetting Status = blank.</div><div class="ok">✓ Speaker Status = <strong>blank</strong> (vetting not complete yet)</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Set Vetting Status = Vetting In Progress.</strong></div><div class="ok">✓ Speaker Status = <strong>blank</strong> (In Progress does not activate)</div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Set Vetting Status = Vetting Complete.</strong></div><div class="ok">✓ Speaker Status = <strong>Active</strong>. Refresh if not immediate — known Dataverse behaviour.</div></div></div>
+          <div class="step"><span class="step-n">5</span><div class="step-body"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="ok">✓ HubSpot Speaker Status = <strong>Active</strong></div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">4.3</span><span class="test-title">Vetting reversion edge case + Bug 75 regression</span><span class="test-record-ref">Archibald TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Archibald TEST</td></tr><tr><td>Email</td><td>archibald.test-b0tdqedw@testrecord.invalid</td></tr></table></div>
-      <div class="note">Covers the confirmed edge case where Vetting Status reverts from Complete → In Progress. Simultaneously serves as Bug 75 regression.</div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Active speaker membership + Vetting Complete.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Revert Vetting Status → Vetting In Progress. Save. Refresh.</strong></div><div class="expect">✓ Speaker Status = <strong>blank/null</strong>. Resolves within 1–2 refreshes.</div><div class="expect-neg">✗ Bug 75: Speaker Status stays Active and does not clear.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Clear Vetting Status entirely (null). Refresh.</strong></div><div class="expect">✓ Speaker Status = <strong>blank/null</strong></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Restore Vetting Complete. Verify HubSpot re-activates.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong> in D365 and HubSpot</div></div></div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">4.2</span>
+        <span class="card-title">Speaker Status — Inactive path</span>
+        <span class="card-rec">Rosalind TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Rosalind TEST</td></tr><tr><td>Email</td><td>rosalind.test-z9dl5ugp@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Active speaker membership + Vetting Status = Vetting Complete.</strong></div><div class="ok">✓ Speaker Status = <strong>Active</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Deactivate speaker membership.</strong> Membership Status = Inactive.</div><div class="ok">✓ Speaker Status = <strong>Inactive</strong></div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="ok">✓ HubSpot Speaker Status = <strong>Inactive</strong></div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">4.3</span>
+        <span class="card-title">Vetting reversion edge case + Bug 75 regression</span>
+        <span class="card-rec">Archibald TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Archibald TEST</td></tr><tr><td>Email</td><td>archibald.test-b0tdqedw@testrecord.invalid</td></tr></table></div>
+        <div class="callout">Covers the confirmed edge case where Vetting Status reverts Complete → In Progress. Also serves as the Bug 75 regression test.</div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Active speaker membership + Vetting Complete.</strong></div><div class="ok">✓ Speaker Status = <strong>Active</strong></div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Revert Vetting Status → Vetting In Progress. Save. Refresh.</strong></div><div class="ok">✓ Speaker Status = <strong>blank/null</strong>. Note how many refreshes required.</div><div class="no">✗ Bug 75: Fail if Speaker Status stays Active and does not clear</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Clear Vetting Status to null. Refresh.</strong></div><div class="ok">✓ Speaker Status = <strong>blank/null</strong></div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Restore Vetting Complete. Verify HubSpot re-activates.</strong></div><div class="ok">✓ Speaker Status = <strong>Active</strong> in D365 and HubSpot</div></div></div>
+        </div>
+      </div>
+    </details>
   </div>
 </div>
 
-<!-- ═══════════════════════════ SECTION 5: PROGRAM TYPE ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header"><h2>5 — Program Type Infrastructure &amp; Sync</h2><span class="us-ref">US-48, US-53, US-55, US-56</span><span class="tag tag-program">Program</span></div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">5.1</span><span class="test-title">Program Type picklist — correct values only</span><span class="test-record-ref">No record needed</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open Program table, check Program Type dropdown.</strong></div><div class="expect">✓ Values = <strong>AL, CEO, KEY, TSB, TI, AUX</strong> only. No legacy values visible.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm AUX is present and selectable.</strong></div><div class="expect">✓ AUX appears and can be saved on a Program record.</div></div></div>
-      </div>
-    </div>
+<!-- ═══════════ SECTION 5: PROGRAM TYPE ═══════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>5 — Program Type Infrastructure &amp; Sync</h2>
+    <span class="us">US-48, US-53, US-55, US-56</span>
+    <span class="tag t-program">Program</span>
   </div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">5.2</span><span class="test-title">Program Type auto-populates on Group from Program</span><span class="test-record-ref">No record needed</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open a test Group. Select a Program. Save.</strong></div><div class="expect">✓ Program Type auto-populates from the Program's Program Type after refresh.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Program Type on Group is locked.</strong> Attempt manual edit.</div><div class="expect-neg">✗ Field must be non-editable.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Confirm Program field locks after Group save.</strong> Attempt to change Program on a saved Group.</div><div class="expect-neg">✗ Program must be locked post-save.</div></div></div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">5.1</span>
+        <span class="card-title">Program Type picklist — correct values only</span>
+        <span class="card-rec">No record needed</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Open Program table. Check Program Type dropdown.</strong></div><div class="ok">✓ Values = <strong>AL, CEO, KEY, TSB, TI, AUX</strong> only. No legacy values visible.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Confirm AUX is present and selectable on a Program record.</strong></div><div class="ok">✓ AUX saves correctly.</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">5.3</span><span class="test-title">Program Type auto-populates on Membership + syncs to HubSpot</span><span class="test-record-ref">Millicent TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Millicent TEST</td></tr><tr><td>Email</td><td>millicent.test-17hlpimv@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create member-type Membership for Millicent. Assign a Group that has Program Type set (from 5.2). Save.</strong></div><div class="expect">✓ Membership.Program Type auto-populates from Group's Program Type after refresh. Field sits below Program, above Group.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Membership Program Type is read-only.</strong></div><div class="expect-neg">✗ Field must not be editable by users.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify Program Type syncs to HubSpot Contact.</strong></div><div class="expect">✓ HubSpot Program Type = same value as Membership.Program Type in D365.</div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Confirm non-member memberships do NOT populate Program Type.</strong> Create a Staff membership. Check Program Type field.</div><div class="expect-neg">✗ Program Type must remain blank for Staff/Chair/Speaker memberships.</div></div></div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">5.2</span>
+        <span class="card-title">Program Type auto-populates on Group from Program</span>
+        <span class="card-rec">No record needed</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Open a test Group. Select a Program. Save.</strong></div><div class="ok">✓ Program Type auto-populates from the Program's Program Type after refresh.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Attempt to manually edit Program Type on the Group.</strong></div><div class="no">✗ Field must be non-editable (locked).</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Attempt to change Program on a saved Group record.</strong></div><div class="no">✗ Program field must be locked post-save.</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">5.3</span>
+        <span class="card-title">Program Type auto-populates on Membership + syncs to HubSpot</span>
+        <span class="card-rec">Millicent TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Millicent TEST</td></tr><tr><td>Email</td><td>millicent.test-17hlpimv@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create member-type Membership for Millicent. Assign a Group that has Program Type set (from 5.2). Save.</strong></div><div class="ok">✓ Membership.Program Type auto-populates from Group's Program Type after refresh. Field sits below Program, above Group.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Attempt to manually edit Membership Program Type.</strong></div><div class="no">✗ Field must be read-only.</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Verify Program Type syncs to HubSpot Contact.</strong></div><div class="ok">✓ HubSpot Program Type = same value as Membership.Program Type in D365</div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Create a Staff membership for Millicent. Check Program Type field.</strong></div><div class="no">✗ Program Type must remain blank for Staff/Chair/Speaker memberships.</div></div></div>
+        </div>
+      </div>
+    </details>
   </div>
 </div>
 
-<!-- ═══════════════════════════ SECTION 6: FIELD SYNCS ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header"><h2>6 — Recruitment Field Syncs</h2><span class="us-ref">US-40, US-47</span><span class="tag tag-sync">Sync</span></div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">6.1</span><span class="test-title">Initial Conversation Date sync — D365 → HubSpot</span><span class="test-record-ref">Evangeline TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Evangeline TEST</td></tr><tr><td>Email</td><td>evangeline.test-0t7dlupk@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Qualify Evangeline. Create Member Recruitment. Initial Conversation Date = null.</strong></div><div class="expect">✓ <code>tc_InitialConversationDateMR</code> = null. HubSpot Initial Conversation Date = blank.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set Initial Conversation Date on Recruitment.</strong> Use a specific date.</div><div class="expect">✓ Contact <code>tc_InitialConversationDateMR</code> stamps with the same date. HubSpot "Initial Conversation Date" = that date.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Clear Initial Conversation Date back to null.</strong></div><div class="expect">✓ Contact field clears. HubSpot field clears.</div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Priority rule — add a second (older) Recruitment record with a different date.</strong> Update the date on the newer record.</div><div class="expect">✓ Contact field reflects <strong>most recently created</strong> Recruitment record's value.</div></div></div>
-      </div>
-    </div>
+<!-- ═══════════ SECTION 6: FIELD SYNCS ═══════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>6 — Recruitment Field Syncs</h2>
+    <span class="us">US-40, US-47</span>
+    <span class="tag t-sync">Sync</span>
   </div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">6.2</span><span class="test-title">Program Fit sync — bidirectional logic</span><span class="test-record-ref">Cornelius TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Cornelius TEST</td></tr><tr><td>Email</td><td>cornelius.test-46hvngld@testrecord.invalid</td></tr></table></div>
-      <div class="note">Direction flip: HubSpot writes first on form fill, then D365 overwrites on qualification. Test in sequence.</div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Cornelius via HubSpot form with Program Fit = "CEO". Confirm sync to D365.</strong></div><div class="expect">✓ D365 Lead created. Program Fit = "CEO" written by HubSpot.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Qualify in D365. Create Member Recruitment. Set Program Fit = "TEC".</strong></div><div class="expect">✓ <code>tc_ProgramFitMR</code> = TEC. HubSpot Program field overwrites to <strong>TEC</strong>. CEO = TEC mapping confirmed — no conflict.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Multiple Recruitment records — priority rule.</strong> Create a second (older) Recruitment with a different Program Fit. Update the newer record.</div><div class="expect">✓ Contact reflects <strong>most recently created</strong> Recruitment record's Program Fit.</div></div></div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">6.1</span>
+        <span class="card-title">Initial Conversation Date — D365 → HubSpot</span>
+        <span class="card-rec">Evangeline TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Evangeline TEST</td></tr><tr><td>Email</td><td>evangeline.test-0t7dlupk@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Qualify Evangeline. Create Member Recruitment. Initial Conversation Date = null.</strong></div><div class="ok">✓ <code>tc_InitialConversationDateMR</code> on Contact = null. HubSpot field = blank.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Set Initial Conversation Date on Recruitment to a specific date.</strong></div><div class="ok">✓ Contact <code>tc_InitialConversationDateMR</code> stamps with same date. HubSpot "Initial Conversation Date" = that date.</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Clear Initial Conversation Date back to null.</strong></div><div class="ok">✓ Contact field clears. HubSpot field clears.</div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Priority rule — add a second (older) Recruitment record with a different date. Update the date on the newer record.</strong></div><div class="ok">✓ Contact reflects the <strong>most recently created</strong> Recruitment record's date, not the older one.</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">6.2</span>
+        <span class="card-title">Program Fit sync — bidirectional logic</span>
+        <span class="card-rec">Cornelius TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Cornelius TEST</td></tr><tr><td>Email</td><td>cornelius.test-46hvngld@testrecord.invalid</td></tr></table></div>
+        <div class="callout">Direction flip: HubSpot writes first on form fill (no D365 value yet), then D365 overwrites on qualification. Test these stages in sequence.</div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Cornelius via HubSpot form with Program Fit = "CEO". Confirm sync to D365.</strong></div><div class="ok">✓ D365 Lead created. Program Fit field reflects "CEO" written by HubSpot.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Qualify in D365. Create Member Recruitment. Set Program Fit = "TEC".</strong></div><div class="ok">✓ <code>tc_ProgramFitMR</code> = TEC. HubSpot Program field overwrites to <strong>TEC</strong>. CEO = TEC mapping confirmed — no conflict.</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Multiple Recruitment records priority rule.</strong> Create a second (older) Recruitment with a different Program Fit. Update the newer record.</div><div class="ok">✓ Contact reflects the <strong>most recently created</strong> Recruitment record's Program Fit.</div></div></div>
+        </div>
+      </div>
+    </details>
   </div>
 </div>
 
-<!-- ═══════════════════════════ SECTION 7: LEAD TABLE ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header"><h2>7 — Lead Table Updates</h2><span class="us-ref">US-41, US-49, US-50, US-74</span><span class="tag tag-lead">Lead</span></div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">7.1</span><span class="test-title">Lead Source Detail rename and Lead Source Detail 2</span><span class="test-record-ref">Mortimer TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Mortimer TEST</td></tr><tr><td>Email</td><td>mortimer.test-tsute2dy@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open Lead table form. Check field labels.</strong></div><div class="expect">✓ Field labelled <strong>"Lead Source Detail 1"</strong> (not "Lead Source Detail"). Locked. Tooltip present.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Lead Source Detail 2 field exists below Detail 1.</strong></div><div class="expect">✓ Single-line text "Lead Source Detail 2". Locked. Tooltip references Drill Down 2.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Create Mortimer via HubSpot form with Drill Down 1 and Drill Down 2 populated.</strong></div><div class="expect">✓ D365 Lead Source Detail 1 = Drill Down 1 value. Lead Source Detail 2 = Drill Down 2 value.</div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Confirm "Inbound Email/Phone" value exists on Lead Source dropdown.</strong></div><div class="expect">✓ "Inbound Email/Phone" selectable on Lead Source (tc_LeadSource). Supports admin-created manual leads.</div></div></div>
-      </div>
-    </div>
+<!-- ═══════════ SECTION 7: LEAD TABLE ═══════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>7 — Lead Table Updates</h2>
+    <span class="us">US-41, US-49, US-50, US-74</span>
+    <span class="tag t-lead">Lead</span>
   </div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">7.2</span><span class="test-title">"Waiting For Response" status reason</span><span class="test-record-ref">Clementine TEST</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Clementine TEST</td></tr><tr><td>Email</td><td>clementine.test-dsalc81v@testrecord.invalid</td></tr></table></div>
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead for Clementine. Open Status Reason dropdown.</strong></div><div class="expect">✓ "Waiting For Response" appears under Open status.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set Status Reason = "Waiting For Response". Save.</strong></div><div class="expect">✓ Lead saves. Member Engagement Status = <strong>Lead</strong>. No exit logic triggered.</div><div class="expect-neg">✗ Fail if MES changes to any exit value.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Confirm "Not Enough Information" exists on Status Reason when Status = Disqualify (US-57).</strong></div><div class="expect">✓ "Not Enough Information" selectable when disqualifying.</div></div></div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">7.1</span>
+        <span class="card-title">Lead Source Detail rename and Lead Source Detail 2</span>
+        <span class="card-rec">Mortimer TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Mortimer TEST</td></tr><tr><td>Email</td><td>mortimer.test-tsute2dy@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Open Lead table form. Check field labels.</strong></div><div class="ok">✓ Field labelled <strong>"Lead Source Detail 1"</strong> (not "Lead Source Detail"). Locked. Tooltip references Drill Down 1.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Confirm Lead Source Detail 2 field exists below Detail 1.</strong></div><div class="ok">✓ Single-line text "Lead Source Detail 2". Locked. Tooltip references Drill Down 2.</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Create Mortimer via HubSpot form with both Drill Down 1 and Drill Down 2 populated.</strong></div><div class="ok">✓ D365 Lead Source Detail 1 = Drill Down 1 value. Lead Source Detail 2 = Drill Down 2 value.</div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Confirm "Inbound Email/Phone" exists on Lead Source dropdown.</strong></div><div class="ok">✓ "Inbound Email/Phone" is selectable on the Lead Source (tc_LeadSource) field.</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">7.2</span>
+        <span class="card-title">"Waiting For Response" status reason</span>
+        <span class="card-rec">Clementine TEST</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="rec-box"><div class="rec-box-label">Test Record</div><table><tr><td>Name</td><td>Clementine TEST</td></tr><tr><td>Email</td><td>clementine.test-dsalc81v@testrecord.invalid</td></tr></table></div>
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Create Lead for Clementine. Open Status Reason dropdown.</strong></div><div class="ok">✓ "Waiting For Response" appears as a selectable value under the Open status.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Set Status Reason = "Waiting For Response". Save.</strong></div><div class="ok">✓ Lead saves in paused state. Member Engagement Status = <strong>Lead</strong> — no exit logic triggered.</div><div class="no">✗ Fail if MES changes to any exit value.</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Confirm "Not Enough Information" exists on Status Reason when Status = Disqualify (US-57).</strong></div><div class="ok">✓ "Not Enough Information" selectable when disqualifying a lead.</div></div></div>
+        </div>
+      </div>
+    </details>
   </div>
 </div>
 
-<!-- ═══════════════════════════ SECTION 8: HUBSPOT LISTS ═══════════════════════════ -->
-<div class="test-section">
-  <div class="test-section-header"><h2>8 — HubSpot Active List Validation</h2><span class="us-ref">All sync stories</span><span class="tag tag-sync">HubSpot</span></div>
-  <div class="note" style="margin: 0 0 14px; padding: 8px 14px; background: var(--warn-bg); border-left: 3px solid var(--yellow); color: var(--warn-c); font-size: 13px;">Run this section after all other tests are complete. Use the records already created in sections 1–7.</div>
-  <div class="test-card">
-    <div class="test-card-header"><span class="test-num">8.1</span><span class="test-title">Active list membership reflects current status values</span><span class="test-record-ref">All TEST records</span><span class="chevron">▾</span></div>
-    <div class="test-card-body open">
-      <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Pre-conversion lists.</strong> Check lists built on MES and CES: Lead, Qualified Lead, SAL, SQL, 1st Call, 2nd Call, etc.</div><div class="expect">✓ Test records appear in lists matching their current status. No record appears in a list for a status it doesn't currently hold.</div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Post-conversion lists.</strong> Active Member, Active Chair.</div><div class="expect">✓ Margaret TEST (Active Member path) and Sylvia TEST (Active Chair path) appear. Former Member list contains Margaret at end state.</div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Re-conversion lists.</strong> Soft Funnel Exit and Hard Funnel Exit.</div><div class="expect">✓ Douglas (SFE), Patricia (HFE), Reginald (SFE chair), Constance (HFE chair) in correct lists.</div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Staff and Speaker lists.</strong> Wallace and Harriet in Staff segment. Theodore in Speaker Active.</div><div class="expect">✓ All match final status from sections 3 and 4.</div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>No stale status lingering.</strong> Spot-check 3–5 records that changed status during testing.</div><div class="expect">✓ Records that advanced through statuses do not remain in previous-stage lists.</div></div></div>
+<!-- ═══════════ SECTION 8: HUBSPOT LISTS ═══════════ -->
+<div class="section">
+  <div class="section-head">
+    <h2>8 — HubSpot Active List Validation</h2>
+    <span class="us">All sync stories</span>
+    <span class="tag t-sync">HubSpot</span>
+  </div>
+  <div class="callout" style="margin-bottom: 10px;">Run this section after all other tests are complete. Use the records already created in sections 1–7.</div>
+
+  <div class="card">
+    <details>
+      <summary>
+        <span class="card-num">8.1</span>
+        <span class="card-title">Active list membership reflects current status values</span>
+        <span class="card-rec">All TEST records</span>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="card-body">
+        <div class="steps">
+          <div class="step"><span class="step-n">1</span><div class="step-body"><div class="step-action"><strong>Pre-conversion lists.</strong> Check HubSpot lists built on Member and Chair Engagement Status: Lead, Qualified Lead, SAL, SQL, 1st Call, 2nd Call, etc.</div><div class="ok">✓ Test records appear in lists matching their current status. No record appears in a list for a status it doesn't hold.</div></div></div>
+          <div class="step"><span class="step-n">2</span><div class="step-body"><div class="step-action"><strong>Post-conversion lists.</strong> Active Member and Active Chair.</div><div class="ok">✓ Margaret TEST in Active Member list. Sylvia TEST in Active Chair list. Margaret in Former Member list at final state.</div></div></div>
+          <div class="step"><span class="step-n">3</span><div class="step-body"><div class="step-action"><strong>Re-conversion lists.</strong> Soft Funnel Exit and Hard Funnel Exit.</div><div class="ok">✓ Douglas (SFE member), Patricia (HFE member), Reginald (SFE chair), Constance (HFE chair) in correct lists.</div></div></div>
+          <div class="step"><span class="step-n">4</span><div class="step-body"><div class="step-action"><strong>Staff and Speaker lists.</strong></div><div class="ok">✓ Wallace and Harriet in Staff segment. Theodore in Speaker Active list.</div></div></div>
+          <div class="step"><span class="step-n">5</span><div class="step-body"><div class="step-action"><strong>No stale status lingering.</strong> Spot-check 3–5 records that changed status during testing.</div><div class="ok">✓ Records that advanced do not remain in previous-stage lists.</div></div></div>
+        </div>
       </div>
-    </div>
+    </details>
   </div>
 </div>
 
-<hr class="section-rule">
-<div class="preamble">
-  <strong>Cleanup:</strong> Search both D365 and HubSpot for Last Name = <code>TEST</code>. Bulk-delete all 20 synthetic records from both systems. Confirm no TEST records remain in any active list.
+<hr class="divider">
+<div class="footer-note">
+  <strong>Cleanup:</strong> Search both D365 and HubSpot for Last Name = <code>TEST</code>. Bulk-delete all synthetic records from both systems. Confirm no TEST records remain in any active list.
 </div>
+
 </body>
 </html>
