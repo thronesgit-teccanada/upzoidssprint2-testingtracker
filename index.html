@@ -735,68 +735,90 @@
 </div>
 
 <script>
-  const OWNER  = 'thronesgit-teccanada';
-  const REPO   = 'upzoidssprint2-testingtracker';
-  const ISSUE  = 1;
-  const TOKEN  = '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';
-  const API    = `https://api.github.com/repos/${OWNER}/${REPO}/issues/${ISSUE}/comments`;
-  const HDRS   = { 'Authorization': `Bearer ${TOKEN}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+  const OWNER = 'thronesgit-teccanada';
+  const REPO  = 'upzoidssprint2-testingtracker';
+  const ISSUE = 1;
+  const TOKEN = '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';
 
-  let state = {};
+  const COMMENTS_URL = `https://api.github.com/repos/${OWNER}/${REPO}/issues/${ISSUE}/comments`;
+  const COMMENT_URL  = (id) => `https://api.github.com/repos/${OWNER}/${REPO}/issues/comments/${id}`;
+  const HDRS = {
+    'Authorization': `Bearer ${TOKEN}`,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  let state     = {};
   let saveTimer = null;
   let commentId = null;
 
-  function setSyncStatus(s, msg) {
+  /* ── Status indicator ── */
+  function setSyncStatus(cls, msg) {
     const el = document.getElementById('sync-status');
-    el.className = s;
+    el.className = cls;
     el.textContent = msg;
   }
 
+  /* ── Load saved state from GitHub Issue comments ── */
   async function loadState() {
     setSyncStatus('syncing', 'loading…');
     try {
-      const res = await fetch(API + '?per_page=100', { headers: HDRS });
+      const res = await fetch(COMMENTS_URL + '?per_page=100', { headers: HDRS });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const comments = await res.json();
       for (const c of comments) {
         if (c.body && c.body.startsWith('```json-state')) {
           commentId = c.id;
-          const raw = c.body.replace(/```json-state\n?/, '').replace(/\n?```$/, '').trim();
+          const raw = c.body
+            .replace(/^```json-state\n?/, '')
+            .replace(/\n?```$/, '')
+            .trim();
           state = JSON.parse(raw);
           break;
         }
       }
       applyState();
-      setSyncStatus('saved', '✓ loaded');
+      setSyncStatus('saved', commentId ? '✓ loaded' : '✓ ready');
     } catch(e) {
+      console.error('loadState error:', e);
       setSyncStatus('error', 'load error');
     }
   }
 
+  /* ── Apply loaded state to DOM ── */
   function applyState() {
     document.querySelectorAll('.reviewer-row').forEach(row => {
-      const step = row.dataset.step;
-      const rev  = row.dataset.reviewer;
-      const key  = `${step}__${rev}`;
+      const key = stateKey(row);
       if (!state[key]) return;
       const { result, note } = state[key];
       if (result) {
-        const btn = row.querySelector(`.pf-btn:${result === 'pass' ? 'first' : 'last'}-of-type`);
-        if (btn) { btn.classList.add(result === 'pass' ? 'active-pass' : 'active-fail'); }
+        row.querySelectorAll('.pf-btn').forEach(b => {
+          const isMatch = (result === 'pass' && b.textContent.trim() === 'Pass')
+                       || (result === 'fail' && b.textContent.trim() === 'Fail');
+          if (isMatch) b.classList.add(result === 'pass' ? 'active-pass' : 'active-fail');
+        });
       }
-      if (note) { const inp = row.querySelector('.note-input'); if (inp) inp.value = note; }
+      if (note) {
+        const inp = row.querySelector('.note-input');
+        if (inp) inp.value = note;
+      }
     });
     updateCounts();
   }
 
+  /* ── Key used to store each reviewer row's state ── */
   function stateKey(row) {
     return `${row.dataset.step}__${row.dataset.reviewer}`;
   }
 
+  /* ── Pass / Fail button handler ── */
   function handlePF(btn, result) {
     const row = btn.closest('.reviewer-row');
     const alreadyActive = btn.classList.contains(`active-${result}`);
-    row.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active-pass','active-fail'));
-    if (!alreadyActive) btn.classList.add(result === 'pass' ? 'active-pass' : 'active-fail');
+    row.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active-pass', 'active-fail'));
+    if (!alreadyActive) {
+      btn.classList.add(result === 'pass' ? 'active-pass' : 'active-fail');
+    }
     const key = stateKey(row);
     if (!state[key]) state[key] = {};
     state[key].result = alreadyActive ? null : result;
@@ -804,6 +826,7 @@
     scheduleSave();
   }
 
+  /* ── Note field handler ── */
   function handleNote(input) {
     const row = input.closest('.reviewer-row');
     const key = stateKey(row);
@@ -812,32 +835,44 @@
     scheduleSave();
   }
 
+  /* ── Debounce saves by 1.5s ── */
   function scheduleSave() {
     setSyncStatus('syncing', 'saving…');
     clearTimeout(saveTimer);
     saveTimer = setTimeout(saveState, 1500);
   }
 
+  /* ── Write state to GitHub Issue comment ── */
   async function saveState() {
     const body = '```json-state\n' + JSON.stringify(state) + '\n```';
     try {
+      let res;
       if (commentId) {
-        await fetch(`${API.replace('/comments','')}/../issues/${ISSUE}/comments/${commentId}`.replace(/issues\/\d+\/\.\.\/issues/, 'issues').replace('/comments/' + commentId, '').replace('issues/1', `issues/comments/${commentId}`), {
+        res = await fetch(COMMENT_URL(commentId), {
           method: 'PATCH',
           headers: HDRS,
           body: JSON.stringify({ body })
         });
       } else {
-        const res = await fetch(API, { method: 'POST', headers: HDRS, body: JSON.stringify({ body }) });
-        const data = await res.json();
-        commentId = data.id;
+        res = await fetch(COMMENTS_URL, {
+          method: 'POST',
+          headers: HDRS,
+          body: JSON.stringify({ body })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          commentId = data.id;
+        }
       }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setSyncStatus('saved', '✓ saved');
     } catch(e) {
+      console.error('saveState error:', e);
       setSyncStatus('error', 'save error');
     }
   }
 
+  /* ── Update sticky bar counts ── */
   function updateCounts() {
     let vp=0, vf=0, rp=0, rf=0;
     document.querySelectorAll('.reviewer-row').forEach(row => {
@@ -851,6 +886,7 @@
     document.getElementById('r-fail').textContent = rf;
   }
 
+  /* ── Accordion toggle ── */
   function toggleCard(header) {
     const body    = header.nextElementSibling;
     const chevron = header.querySelector('.chevron');
@@ -858,24 +894,6 @@
     body.classList.toggle('open', !isOpen);
     chevron.classList.toggle('open', !isOpen);
     header.classList.toggle('open', !isOpen);
-  }
-
-  // Fix the comment update URL properly
-  async function saveState() {
-    const body = '```json-state\n' + JSON.stringify(state) + '\n```';
-    const updateUrl = `https://api.github.com/repos/${OWNER}/${REPO}/issues/comments/${commentId}`;
-    try {
-      if (commentId) {
-        await fetch(updateUrl, { method: 'PATCH', headers: HDRS, body: JSON.stringify({ body }) });
-      } else {
-        const res = await fetch(API, { method: 'POST', headers: HDRS, body: JSON.stringify({ body }) });
-        const data = await res.json();
-        commentId = data.id;
-      }
-      setSyncStatus('saved', '✓ saved');
-    } catch(e) {
-      setSyncStatus('error', 'save error');
-    }
   }
 
   loadState();
