@@ -10,38 +10,39 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg: #f5f4f0;
-    --bg-card: #ffffff;
-    --bg-code: #eeecea;
-    --ink: #1a1917;
-    --ink-mid: #4a4845;
-    --ink-light: #8a8784;
-    --rule: #d8d5d0;
-    --accent: #1a1917;
-    --pass: #1e6b3c;
-    --pass-bg: #e8f5ee;
-    --fail: #8b1a1a;
-    --fail-bg: #faeaea;
-    --pending-bg: #fdf8ee;
-    --pending: #7a5c00;
-    --tag-member: #0f3d6e;
-    --tag-member-bg: #e3edf8;
-    --tag-chair: #2d1a5e;
-    --tag-chair-bg: #ede8f8;
-    --tag-staff: #1a4a2e;
-    --tag-staff-bg: #e3f0e8;
-    --tag-speaker: #5e2d1a;
-    --tag-speaker-bg: #f8ede8;
-    --tag-program: #3d2a00;
-    --tag-program-bg: #f5eedc;
-    --tag-lead: #1a3d3d;
-    --tag-lead-bg: #e3f0f0;
-    --tag-sync: #3d001a;
-    --tag-sync-bg: #f5e3ea;
-    --tag-bug: #8b1a1a;
-    --tag-bug-bg: #faeaea;
-    --tag-neg: #333;
-    --tag-neg-bg: #e8e8e8;
+    --teal:    #5d9199;
+    --yellow:  #efd032;
+    --blue:    #5e6a92;
+    --green:   #8fa04e;
+    --purple:  #915e7a;
+    --orange:  #e47856;
+
+    --bg:          #f7f6f2;
+    --bg-card:     #ffffff;
+    --bg-code:     #eeecea;
+    --ink:         #1e1e1e;
+    --ink-mid:     #4a4845;
+    --ink-light:   #8a8784;
+    --rule:        #dddad4;
+
+    --vivian-pass:    #8fa04e;
+    --vivian-pass-bg: #f2f6e8;
+    --vivian-fail:    #e47856;
+    --vivian-fail-bg: #fdf0eb;
+    --ryan-pass:      #5d9199;
+    --ryan-pass-bg:   #eaf4f5;
+    --ryan-fail:      #915e7a;
+    --ryan-fail-bg:   #f5edf2;
+
+    --expect-bg:  #eaf4f5;
+    --expect-c:   #2d6b72;
+    --expect-bar: #5d9199;
+    --warn-bg:    #fef9e5;
+    --warn-c:     #7a6200;
+    --warn-bar:   #efd032;
+    --neg-bg:     #fdf0eb;
+    --neg-c:      #8a3518;
+    --neg-bar:    #e47856;
   }
 
   body {
@@ -50,373 +51,333 @@
     color: var(--ink);
     font-size: 15px;
     line-height: 1.6;
-    padding: 48px 24px;
-    max-width: 960px;
+    padding: 0 0 64px;
+    max-width: 980px;
     margin: 0 auto;
   }
 
-  /* HEADER */
-  .doc-header {
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 24px;
-    margin-bottom: 40px;
+  /* ── STICKY BAR ── */
+  .summary-bar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: var(--ink);
+    color: #fff;
+    padding: 0 28px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
   }
-  .doc-header .eyebrow {
+  .sb-brand {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--ink-light);
-    margin-bottom: 8px;
+    color: var(--yellow);
+    margin-right: auto;
+  }
+  .sb-group { display: flex; align-items: center; gap: 8px; }
+  .sb-label { font-size: 11px; opacity: 0.5; }
+  .sb-num { font-weight: 600; font-size: 17px; }
+  .sb-v { color: var(--green); }
+  .sb-r { color: var(--teal); }
+  .sb-f { color: var(--orange); }
+  .sb-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.15); }
+  #sync-status {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    opacity: 0.5;
+    min-width: 80px;
+    text-align: right;
+  }
+  #sync-status.syncing { color: var(--yellow); opacity: 1; }
+  #sync-status.saved   { color: #7ee8a2; opacity: 1; }
+  #sync-status.error   { color: var(--orange); opacity: 1; }
+
+  /* ── HEADER ── */
+  .doc-header {
+    padding: 40px 28px 28px;
+    border-bottom: 3px solid var(--yellow);
+    margin-bottom: 36px;
+    background: linear-gradient(135deg, #fff 0%, #f0f4f8 100%);
+  }
+  .doc-header .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
   }
   .doc-header h1 {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 600;
     letter-spacing: -0.02em;
+    color: var(--ink);
     margin-bottom: 16px;
   }
   .doc-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 20px;
     font-size: 13px;
     color: var(--ink-mid);
   }
-  .doc-meta span strong {
-    color: var(--ink);
-    font-weight: 500;
-  }
+  .doc-meta span strong { color: var(--ink); font-weight: 500; }
 
-  /* PREAMBLE */
+  /* ── PREAMBLE ── */
   .preamble {
+    margin: 0 28px 36px;
     background: var(--bg-card);
     border: 1px solid var(--rule);
-    border-left: 4px solid var(--ink);
-    padding: 20px 24px;
-    margin-bottom: 40px;
-    font-size: 14px;
+    border-left: 4px solid var(--teal);
+    padding: 16px 20px;
+    font-size: 13.5px;
     color: var(--ink-mid);
-    line-height: 1.7;
+    line-height: 1.75;
   }
   .preamble strong { color: var(--ink); font-weight: 500; }
 
-  /* RECORD ROSTER */
-  .roster {
-    margin-bottom: 48px;
-  }
+  /* ── ROSTER ── */
+  .roster { padding: 0 28px; margin-bottom: 44px; }
   .section-label {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--ink-light);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .roster-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 6px;
   }
   .roster-row {
     background: var(--bg-card);
     border: 1px solid var(--rule);
-    padding: 10px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    border-left: 3px solid var(--blue);
+    padding: 8px 12px;
   }
-  .roster-name {
-    font-weight: 500;
-    font-size: 14px;
-  }
+  .roster-name { font-weight: 500; font-size: 13px; }
   .roster-email {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     color: var(--ink-mid);
+    margin: 1px 0;
   }
-  .roster-role {
-    font-size: 11px;
-    color: var(--ink-light);
-    margin-top: 2px;
-  }
+  .roster-role { font-size: 11px; color: var(--ink-light); }
 
-  /* TEST SECTION */
-  .test-section {
-    margin-bottom: 56px;
-  }
+  /* ── SECTION ── */
+  .test-section { padding: 0 28px; margin-bottom: 52px; }
   .test-section-header {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 20px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
     padding-bottom: 10px;
-    border-bottom: 1.5px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
   }
-  .test-section-header h2 {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .us-ref {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-light);
-  }
+  .test-section-header h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; flex: 1; }
+  .us-ref { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); }
 
-  /* TAG */
+  /* ── TAGS ── */
   .tag {
     display: inline-block;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     padding: 2px 8px;
     border-radius: 2px;
     text-transform: uppercase;
   }
-  .tag-member  { background: var(--tag-member-bg);  color: var(--tag-member); }
-  .tag-chair   { background: var(--tag-chair-bg);   color: var(--tag-chair); }
-  .tag-staff   { background: var(--tag-staff-bg);   color: var(--tag-staff); }
-  .tag-speaker { background: var(--tag-speaker-bg); color: var(--tag-speaker); }
-  .tag-program { background: var(--tag-program-bg); color: var(--tag-program); }
-  .tag-lead    { background: var(--tag-lead-bg);    color: var(--tag-lead); }
-  .tag-sync    { background: var(--tag-sync-bg);    color: var(--tag-sync); }
-  .tag-bug     { background: var(--tag-bug-bg);     color: var(--tag-bug); }
-  .tag-neg     { background: var(--tag-neg-bg);     color: var(--tag-neg); }
+  .tag-member  { background: #e3edf8; color: #0f3d6e; }
+  .tag-chair   { background: #ede8f8; color: #2d1a5e; }
+  .tag-staff   { background: #edf5e3; color: #2d4e10; }
+  .tag-speaker { background: #faeee8; color: #6b2d0f; }
+  .tag-program { background: #fef9e5; color: #5c4200; }
+  .tag-lead    { background: #e3f0f0; color: #0f3d3d; }
+  .tag-sync    { background: #f0ecf6; color: #3d1a5e; }
+  .tag-neg     { background: #f2f2f2; color: #444; }
 
-  /* TEST CARD */
-  .test-card {
-    background: var(--bg-card);
-    border: 1px solid var(--rule);
-    margin-bottom: 16px;
-    overflow: hidden;
-  }
+  /* ── TEST CARD ── */
+  .test-card { background: var(--bg-card); border: 1px solid var(--rule); margin-bottom: 12px; }
   .test-card-header {
-    padding: 14px 18px;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     cursor: pointer;
     user-select: none;
-    border-bottom: 1px solid transparent;
-    transition: background 0.15s;
+    transition: background 0.12s;
   }
-  .test-card-header:hover { background: var(--bg); }
-  .test-card-header.open { border-bottom-color: var(--rule); }
-  .test-num {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-light);
-    min-width: 32px;
-  }
-  .test-title {
-    font-weight: 500;
-    font-size: 15px;
-    flex: 1;
-  }
-  .test-record-ref {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-light);
-    white-space: nowrap;
-  }
-  .chevron {
-    font-size: 10px;
-    color: var(--ink-light);
-    transition: transform 0.2s;
-    margin-left: 4px;
-  }
+  .test-card-header:hover { background: #f7f6f2; }
+  .test-card-header.open { border-bottom: 1px solid var(--rule); }
+  .test-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); min-width: 28px; }
+  .test-title { font-weight: 500; font-size: 14.5px; flex: 1; }
+  .test-record-ref { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); white-space: nowrap; }
+  .chevron { font-size: 9px; color: var(--ink-light); margin-left: 4px; transition: transform 0.18s; }
   .chevron.open { transform: rotate(180deg); }
-
-  .test-card-body { display: none; padding: 0 18px 18px; }
+  .test-card-body { display: none; padding: 0 16px 16px; }
   .test-card-body.open { display: block; }
 
-  /* RECORD BOX */
+  /* ── RECORD BOX ── */
   .record-box {
     background: var(--bg-code);
     border: 1px solid var(--rule);
-    padding: 10px 14px;
-    margin: 14px 0;
-    font-size: 13px;
+    padding: 9px 13px;
+    margin: 12px 0;
+    font-size: 12.5px;
   }
-  .record-box .rb-label {
+  .rb-label {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-light);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .record-box table { width: 100%; border-collapse: collapse; }
   .record-box td { padding: 2px 0; vertical-align: top; }
-  .record-box td:first-child { color: var(--ink-mid); min-width: 120px; font-size: 12px; }
+  .record-box td:first-child { color: var(--ink-mid); min-width: 100px; font-size: 12px; }
   .record-box td:last-child { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; }
 
-  /* STEPS */
-  .steps { margin-top: 14px; }
-  .step {
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    gap: 0 12px;
-    margin-bottom: 2px;
-    align-items: start;
-  }
-  .step-n {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--ink-light);
-    padding-top: 13px;
-    text-align: right;
-  }
-  .step-content {
-    border-top: 1px solid var(--rule);
-    padding: 10px 0;
-  }
+  /* ── STEPS ── */
+  .steps { margin-top: 12px; }
+  .step { display: grid; grid-template-columns: 26px 1fr; gap: 0 10px; margin-bottom: 0; }
+  .step-n { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-light); padding-top: 12px; text-align: right; }
+  .step-content { border-top: 1px solid var(--rule); padding: 10px 0 4px; }
   .step:first-child .step-content { border-top: none; }
-  .step-action {
-    font-size: 14px;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
+  .step-action { font-size: 13.5px; margin-bottom: 4px; }
   .step-action strong { font-weight: 500; }
-  .step-field {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-mid);
-    margin: 4px 0;
-  }
-  .expect {
-    margin-top: 6px;
-    padding: 6px 10px;
-    background: var(--pass-bg);
-    border-left: 3px solid var(--pass);
-    font-size: 13px;
-    color: var(--pass);
-  }
-  .expect-neg {
-    margin-top: 6px;
-    padding: 6px 10px;
-    background: var(--fail-bg);
-    border-left: 3px solid var(--fail);
-    font-size: 13px;
-    color: var(--fail);
-  }
-  .expect strong, .expect-neg strong { font-weight: 600; }
-  .note {
-    margin-top: 6px;
-    padding: 6px 10px;
-    background: var(--pending-bg);
-    border-left: 3px solid #c8a000;
-    font-size: 12px;
-    color: var(--pending);
-  }
+  .step-field { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-mid); margin: 3px 0; }
 
-  /* PASS/FAIL ROW */
-  .pf-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    align-items: center;
+  .expect, .expect-neg, .note {
+    margin: 6px 0 0;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    border-left: 3px solid;
   }
-  .pf-label { font-size: 12px; color: var(--ink-light); }
-  .pf-btn {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    padding: 3px 12px;
-    border: 1px solid var(--rule);
-    background: transparent;
-    cursor: pointer;
-    letter-spacing: 0.05em;
-    transition: all 0.1s;
-  }
-  .pf-btn:hover { background: var(--bg); }
-  .pf-btn.active-pass { background: var(--pass-bg); border-color: var(--pass); color: var(--pass); font-weight: 500; }
-  .pf-btn.active-fail { background: var(--fail-bg); border-color: var(--fail); color: var(--fail); font-weight: 500; }
-  .pf-note { flex: 1; }
-  .pf-note input {
-    width: 100%;
-    border: 1px solid var(--rule);
-    background: var(--bg);
-    padding: 4px 8px;
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 12px;
-    color: var(--ink);
-    outline: none;
-  }
-  .pf-note input:focus { border-color: var(--ink); }
-
-  /* SUMMARY BAR */
-  .summary-bar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--ink);
-    color: #fff;
-    padding: 10px 24px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin: -48px -24px 40px;
-    font-size: 13px;
-  }
-  .summary-bar .sb-title {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.6;
-    margin-right: auto;
-  }
-  .sb-stat { display: flex; gap: 6px; align-items: center; }
-  .sb-num { font-weight: 600; font-size: 16px; }
-  .sb-label { opacity: 0.6; font-size: 12px; }
-  .sb-pass { color: #6ee89a; }
-  .sb-fail { color: #f87c7c; }
+  .expect     { background: var(--expect-bg); color: var(--expect-c); border-color: var(--expect-bar); }
+  .expect-neg { background: var(--neg-bg);    color: var(--neg-c);    border-color: var(--neg-bar); }
+  .note       { background: var(--warn-bg);   color: var(--warn-c);   border-color: var(--warn-bar); }
+  .expect strong, .expect-neg strong, .note strong { font-weight: 600; }
 
   code {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     background: var(--bg-code);
     padding: 1px 5px;
     border: 1px solid var(--rule);
   }
 
-  hr.section-rule { border: none; border-top: 1px solid var(--rule); margin: 32px 0; }
+  /* ── REVIEWER ROWS ── */
+  .reviewer-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .reviewer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid var(--rule);
+    background: #fafaf8;
+  }
+  .reviewer-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    min-width: 54px;
+    letter-spacing: 0.04em;
+  }
+  .reviewer-row.vivian .reviewer-label { color: var(--green); }
+  .reviewer-row.ryan   .reviewer-label { color: var(--teal); }
+
+  .pf-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 3px 12px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.1s;
+    color: var(--ink-light);
+  }
+  .pf-btn:hover { background: var(--bg-code); color: var(--ink); }
+
+  .reviewer-row.vivian .pf-btn.active-pass { background: var(--vivian-pass-bg); border-color: var(--vivian-pass); color: var(--vivian-pass); }
+  .reviewer-row.vivian .pf-btn.active-fail { background: var(--vivian-fail-bg); border-color: var(--vivian-fail); color: var(--vivian-fail); }
+  .reviewer-row.ryan   .pf-btn.active-pass { background: var(--ryan-pass-bg);   border-color: var(--ryan-pass);   color: var(--ryan-pass); }
+  .reviewer-row.ryan   .pf-btn.active-fail { background: var(--ryan-fail-bg);   border-color: var(--ryan-fail);   color: var(--ryan-fail); }
+
+  .note-input {
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: #fff;
+    padding: 4px 8px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+    outline: none;
+    min-width: 0;
+  }
+  .note-input:focus { border-color: var(--teal); }
+
+  hr.section-rule { border: none; border-top: 1px solid var(--rule); margin: 0 28px 36px; }
 
   @media print {
     .summary-bar { display: none; }
     .test-card-body { display: block !important; }
-    .pf-btn, .pf-note { display: none; }
+    .pf-btn, .note-input { display: none; }
+    .reviewer-rows { display: none; }
   }
 </style>
 </head>
 <body>
 
+<!-- STICKY BAR -->
 <div class="summary-bar">
-  <span class="sb-title">Sprint 2 Testing Progress</span>
-  <div class="sb-stat"><span class="sb-num" id="total-count">0</span><span class="sb-label">total tests</span></div>
-  <div class="sb-stat sb-pass"><span class="sb-num" id="pass-count">0</span><span class="sb-label">pass</span></div>
-  <div class="sb-stat sb-fail"><span class="sb-num" id="fail-count">0</span><span class="sb-label">fail</span></div>
+  <span class="sb-brand">TEC · Sprint 2 Testing</span>
+  <div class="sb-group">
+    <span class="sb-label">Vivian pass</span>
+    <span class="sb-num sb-v" id="v-pass">0</span>
+    <span class="sb-label">fail</span>
+    <span class="sb-num sb-f" id="v-fail">0</span>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-group">
+    <span class="sb-label">Ryan pass</span>
+    <span class="sb-num sb-r" id="r-pass">0</span>
+    <span class="sb-label">fail</span>
+    <span class="sb-num sb-f" id="r-fail">0</span>
+  </div>
+  <div class="sb-divider"></div>
+  <span id="sync-status">idle</span>
 </div>
 
+<!-- HEADER -->
 <div class="doc-header">
-  <div class="eyebrow">TEC Canada / Upzoids / Sprint 2</div>
-  <h1>Integration & Field Logic Testing Plan</h1>
+  <div class="eyebrow">TEC Canada · Upzoids · Sprint 2</div>
+  <h1>Integration &amp; Field Logic Testing Plan</h1>
   <div class="doc-meta">
     <span><strong>Environment:</strong> D365 Sandbox ↔ HubSpot Sandbox</span>
-    <span><strong>Scope:</strong> US-37, 38, 39, 40, 41, 47, 48, 49, 50, 53, 55, 56, 64, 65, 67, 68, 69, 71, 74 · Bug-75</span>
-    <span><strong>Testers:</strong> Ryan Lee + Business Colleague</span>
+    <span><strong>Stories:</strong> US-37–41, 47–50, 53, 55, 56, 64, 65, 67–69, 71, 74 · Bug-75</span>
+    <span><strong>Reviewers:</strong> Vivian · Ryan</span>
     <span><strong>Cleanup key:</strong> Last name = TEST on all synthetic records</span>
   </div>
 </div>
 
 <div class="preamble">
-  <strong>Before you begin:</strong> All tests run in sandbox environments only. Confirm the D365 ↔ HubSpot sync connector is active before starting. Allow a few minutes between a D365 field change and checking HubSpot — the sync window is acceptable up to ~10 minutes. Mark each test Pass or Fail using the buttons below each scenario. Add notes for any failures so the dev team has a clear reproduction log. After all tests are complete, search D365 and HubSpot for records with Last Name = TEST to bulk-delete.
+  <strong>Before you begin:</strong> All tests run in sandbox only. Confirm the D365 ↔ HubSpot sync connector is active. Allow a few minutes between a D365 field change and checking HubSpot — up to ~10 minutes is acceptable. Each step has two reviewer rows: <strong>Vivian</strong> and <strong>Ryan</strong> can mark results independently and asynchronously. Results auto-save to GitHub after each interaction. Clicking an active Pass or Fail button again clears it back to null. After all tests are complete, bulk-delete all records with Last Name = TEST from both systems.
 </div>
 
-<!-- ============================================================ ROSTER -->
+<!-- ROSTER -->
 <div class="roster">
-  <div class="section-label">Synthetic Test Records — create these before testing</div>
+  <div class="section-label">Synthetic Test Records — create all before testing begins</div>
   <div class="roster-grid">
     <div class="roster-row"><span class="roster-name">Margaret TEST</span><span class="roster-email">margaret.test-rpfro2l5@testrecord.invalid</span><span class="roster-role">Member full funnel</span></div>
     <div class="roster-row"><span class="roster-name">Douglas TEST</span><span class="roster-email">douglas.test-rmsflpgm@testrecord.invalid</span><span class="roster-role">Member soft funnel exit</span></div>
@@ -429,7 +390,7 @@
     <div class="roster-row"><span class="roster-name">Harriet TEST</span><span class="roster-email">harriet.test-8fzxw58d@testrecord.invalid</span><span class="roster-role">Staff + Member co-existence</span></div>
     <div class="roster-row"><span class="roster-name">Theodore TEST</span><span class="roster-email">theodore.test-sijyqlry@testrecord.invalid</span><span class="roster-role">Speaker — active path</span></div>
     <div class="roster-row"><span class="roster-name">Rosalind TEST</span><span class="roster-email">rosalind.test-z9dl5ugp@testrecord.invalid</span><span class="roster-role">Speaker — inactive path</span></div>
-    <div class="roster-row"><span class="roster-name">Archibald TEST</span><span class="roster-email">archibald.test-b0tdqedw@testrecord.invalid</span><span class="roster-role">Speaker — vetting edge cases</span></div>
+    <div class="roster-row"><span class="roster-name">Archibald TEST</span><span class="roster-email">archibald.test-b0tdqedw@testrecord.invalid</span><span class="roster-role">Speaker — vetting edge cases / Bug 75</span></div>
     <div class="roster-row"><span class="roster-name">Millicent TEST</span><span class="roster-email">millicent.test-17hlpimv@testrecord.invalid</span><span class="roster-role">Program Type infrastructure</span></div>
     <div class="roster-row"><span class="roster-name">Cornelius TEST</span><span class="roster-email">cornelius.test-46hvngld@testrecord.invalid</span><span class="roster-role">Program Fit sync</span></div>
     <div class="roster-row"><span class="roster-name">Evangeline TEST</span><span class="roster-email">evangeline.test-0t7dlupk@testrecord.invalid</span><span class="roster-role">Initial Conversation Date sync</span></div>
@@ -443,7 +404,7 @@
 
 <hr class="section-rule">
 
-<!-- ============================================================ SECTION 1: MEMBER -->
+<!-- ═══════════════════════════ SECTION 1: MEMBER ═══════════════════════════ -->
 <div class="test-section">
   <div class="test-section-header">
     <h2>1 — Member Engagement Status</h2>
@@ -451,7 +412,6 @@
     <span class="tag tag-member">Member</span>
   </div>
 
-  <!-- 1.1 -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
       <span class="test-num">1.1</span>
@@ -460,492 +420,465 @@
       <span class="chevron">▾</span>
     </div>
     <div class="test-card-body">
-      <div class="record-box">
-        <div class="rb-label">Test Record</div>
-        <table><tr><td>Name</td><td>Margaret TEST</td></tr><tr><td>Email</td><td>margaret.test-rpfro2l5@testrecord.invalid</td></tr><tr><td>Create in</td><td>D365 Leads table + Contact</td></tr></table>
-      </div>
+      <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Margaret TEST</td></tr><tr><td>Email</td><td>margaret.test-rpfro2l5@testrecord.invalid</td></tr><tr><td>Create in</td><td>D365 Leads + Contact</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong> Set "Created On" = today. Leave Status Reason blank (not Qualified).</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Lead</strong>. Verify on Contact record, Marketing tab.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong> Wait for sync cycle, then find Margaret TEST in HubSpot sandbox.</div><div class="expect">✓ Expected: HubSpot contact exists. Member Engagement Status property = <strong>Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Qualify the lead.</strong> Set Status Reason = "Qualified". Leave Initial Conversation Date on Member Recruitment = null.</div><div class="step-field">Leads.Status Reason → "Qualified"</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Qualified Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Book initial conversation.</strong> Write today's date into Initial Conversation Date on Member Recruitments. Leave Chair Intro Date null.</div><div class="step-field">Member Recruitments.Initial Conversation Date → today</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Sales Accepted Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Complete chair intro.</strong> Write today's date into Chair Intro Date. Leave Contract Signed Date null.</div><div class="step-field">Member Recruitments.Chair Intro Date → today</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Sales Qualified Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">6</span><div class="step-content"><div class="step-action"><strong>Create Membership record.</strong> Set Status = Pending, leave Start Date null.</div><div class="step-field">Membership.Status → Pending · Start Date → null</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Pending Member</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">7</span><div class="step-content"><div class="step-action"><strong>Set a future start date.</strong> Keep Status = Pending. Set Start Date to a date in the future.</div><div class="step-field">Membership.Start Date → future date (Status stays Pending)</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Starting Member</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">8</span><div class="step-content"><div class="step-action"><strong>Activate membership.</strong> Set Membership Status = Active.</div><div class="step-field">Membership.Status → Active</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Active Member</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">9</span><div class="step-content"><div class="step-action"><strong>End the membership.</strong> Set Membership End Date to a date in the past.</div><div class="step-field">Membership.End Date → past date</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Former Member</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">10</span><div class="step-content"><div class="step-action"><strong>Final HubSpot sync check.</strong> Confirm all status changes above arrived correctly in HubSpot for Margaret TEST throughout the journey.</div><div class="expect">✓ Expected: HubSpot Member Engagement Status property reflects <strong>Former Member</strong> as final state.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong> Set "Created On" = today. Leave Status Reason blank.</div><div class="expect">✓ Member Engagement Status = <strong>Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong> Find Margaret TEST in HubSpot sandbox after sync cycle.</div><div class="expect">✓ HubSpot contact exists. Member Engagement Status = <strong>Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Qualify the lead.</strong> Status Reason = "Qualified". Leave Initial Conversation Date null.</div><div class="expect">✓ Member Engagement Status = <strong>Qualified Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Book initial conversation.</strong> Write today into Initial Conversation Date on Member Recruitments. Leave Chair Intro Date null.</div><div class="step-field">Member Recruitments.Initial Conversation Date → today</div><div class="expect">✓ Member Engagement Status = <strong>Sales Accepted Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Complete chair intro.</strong> Write today into Chair Intro Date. Leave Contract Signed Date null.</div><div class="step-field">Member Recruitments.Chair Intro Date → today</div><div class="expect">✓ Member Engagement Status = <strong>Sales Qualified Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.5" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.5" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">6</span><div class="step-content"><div class="step-action"><strong>Create Membership record.</strong> Status = Pending, Start Date = null.</div><div class="expect">✓ Member Engagement Status = <strong>Pending Member</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.6" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.6" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">7</span><div class="step-content"><div class="step-action"><strong>Set future start date.</strong> Status stays Pending. Start Date = future date.</div><div class="expect">✓ Member Engagement Status = <strong>Starting Member</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.7" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.7" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">8</span><div class="step-content"><div class="step-action"><strong>Activate membership.</strong> Membership Status = Active.</div><div class="expect">✓ Member Engagement Status = <strong>Active Member</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.8" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.8" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">9</span><div class="step-content"><div class="step-action"><strong>End the membership.</strong> Membership End Date = past date.</div><div class="expect">✓ Member Engagement Status = <strong>Former Member</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.9" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.9" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">10</span><div class="step-content"><div class="step-action"><strong>Final HubSpot check.</strong> Confirm HubSpot reflects Former Member as final state.</div><div class="expect">✓ HubSpot Member Engagement Status = <strong>Former Member</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.1.10" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.1.10" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 
-  <!-- 1.2 -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">1.2</span>
-      <span class="test-title">Soft Funnel Exit — Lead disqualification</span>
-      <span class="test-record-ref">Douglas TEST</span>
-      <span class="chevron">▾</span>
+      <span class="test-num">1.2</span><span class="test-title">Soft Funnel Exit — Lead disqualification</span><span class="test-record-ref">Douglas TEST</span><span class="chevron">▾</span>
     </div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Douglas TEST</td></tr><tr><td>Email</td><td>douglas.test-rmsflpgm@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong> Leave Status Reason blank.</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set disqualifying Lead Status Reason.</strong> Choose one of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Soft Funnel Exit</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Reset Lead Status Reason to blank. Qualify the lead and create a Member Recruitment record.</strong> Set Member Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Chair Not Interested</code>, <code>No Group/Chair Available</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>.</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Soft Funnel Exit</strong> (via Recruitment path).</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ Expected: HubSpot Member Engagement Status = <strong>Soft Funnel Exit</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong> Leave Status Reason blank.</div><div class="expect">✓ Member Engagement Status = <strong>Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.2.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.2.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set SFE Status Reason on Lead.</strong> Use one of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Soft Funnel Exit</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.2.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.2.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Test Recruitment path.</strong> Reset Lead, qualify, create Member Recruitment. Set Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Chair Not Interested</code>, <code>No Group/Chair Available</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Soft Funnel Exit</strong> (via Recruitment path)</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.2.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.2.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 
-  <!-- 1.3 -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">1.3</span>
-      <span class="test-title">Hard Funnel Exit</span>
-      <span class="test-record-ref">Patricia TEST</span>
-      <span class="chevron">▾</span>
+      <span class="test-num">1.3</span><span class="test-title">Hard Funnel Exit</span><span class="test-record-ref">Patricia TEST</span><span class="chevron">▾</span>
     </div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Patricia TEST</td></tr><tr><td>Email</td><td>patricia.test-go2svist@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong></div><div class="expect">✓ Expected: Member Engagement Status = <strong>Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set hard-exit Status Reason on Lead.</strong> Use one of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Hard Funnel Exit</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Test Recruitment path.</strong> Reset, qualify, create Member Recruitment record. Set Member Recruitment Status Reason to one of: <code>Deceased</code>, <code>Lost to Competition</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Hard Funnel Exit</strong> (via Recruitment path).</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead. Set HFE Status Reason.</strong> Use one of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Hard Funnel Exit</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.3.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.3.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Recruitment path.</strong> Qualify, create Member Recruitment. Set Recruitment Status Reason to one of: <code>Deceased</code>, <code>Lost to Competition</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="expect">✓ Member Engagement Status = <strong>Hard Funnel Exit</strong> (via Recruitment path)</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.3.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.3.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value used?" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 
-  <!-- 1.4 -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">1.4</span>
-      <span class="test-title">Priority conflict: simultaneous SQL + Soft Funnel Exit conditions</span>
-      <span class="test-record-ref">Leonard TEST</span>
-      <span class="chevron">▾</span>
+      <span class="test-num">1.4</span><span class="test-title">Priority conflict: SQL wins over Soft Funnel Exit</span><span class="test-record-ref">Leonard TEST</span><span class="chevron">▾</span>
     </div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Leonard TEST</td></tr><tr><td>Email</td><td>leonard.test-bkp7yxy6@testrecord.invalid</td></tr></table></div>
-      <div class="note">This test verifies the top-to-bottom priority rule. SQL ranks above Soft Funnel Exit in the evaluation order.</div>
+      <div class="note">Verifies top-to-bottom priority rule. SQL ranks above Soft Funnel Exit.</div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set up SQL conditions.</strong> Qualify lead, create Member Recruitment record, write today's date into Chair Intro Date. Leave Contract Signed Date null.</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Sales Qualified Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Add a Soft Funnel Exit condition simultaneously.</strong> Set Lead Status Reason = <code>Pre-Revenue</code> (a SFE trigger).</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Sales Qualified Lead</strong> still. SQL wins over SFE per priority order.</div><div class="expect-neg">✗ Fail if: Status shows Soft Funnel Exit instead of SQL.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set up SQL conditions.</strong> Qualify, create Member Recruitment, write Chair Intro Date = today. Leave Contract Signed Date null.</div><div class="expect">✓ Member Engagement Status = <strong>Sales Qualified Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.4.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.4.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Add SFE condition simultaneously.</strong> Set Lead Status Reason = <code>Pre-Revenue</code>.</div><div class="expect">✓ Member Engagement Status still = <strong>Sales Qualified Lead</strong>. SQL wins.</div><div class="expect-neg">✗ Fail if status shows Soft Funnel Exit instead of SQL.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="1.4.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="1.4.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
 </div>
 
-<!-- ============================================================ SECTION 2: CHAIR -->
+<!-- ═══════════════════════════ SECTION 2: CHAIR ═══════════════════════════ -->
 <div class="test-section">
   <div class="test-section-header">
-    <h2>2 — Chair Engagement Status</h2>
-    <span class="us-ref">US-38, US-68</span>
-    <span class="tag tag-chair">Chair</span>
+    <h2>2 — Chair Engagement Status</h2><span class="us-ref">US-38, US-68</span><span class="tag tag-chair">Chair</span>
   </div>
 
-  <!-- 2.1 -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">2.1</span>
-      <span class="test-title">Full funnel: Lead → Active Chair</span>
-      <span class="test-record-ref">Sylvia TEST</span>
-      <span class="chevron">▾</span>
+      <span class="test-num">2.1</span><span class="test-title">Full funnel: Lead → Active Chair</span><span class="test-record-ref">Sylvia TEST</span><span class="chevron">▾</span>
     </div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Sylvia TEST</td></tr><tr><td>Email</td><td>sylvia.test-hinrlpn1@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead record.</strong> Leave Status Reason as non-Qualified.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Qualify the lead.</strong> Set Status Reason = "Qualified". Leave First Call Date on Chair Recruitments null.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Qualified Lead</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Complete first call.</strong> Write today's date into First Call Date. Leave Second Call Date null.</div><div class="step-field">Chair Recruitments.First Call Date → today</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>1st Call</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Complete second call.</strong> Write today's date into Second Call Date. Leave Leadership Call Date null.</div><div class="step-field">Chair Recruitments.Second Call Date → today</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>2nd Call</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Complete leadership team call.</strong> Write today's date into Leadership Call Date. Leave Management Call Date null.</div><div class="step-field">Chair Recruitments.Leadership Call Date → today</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Leadership Team Call</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">6</span><div class="step-content"><div class="step-action"><strong>Complete support team call.</strong> Write today's date into Management Call Date. Leave Contract Effective Date null.</div><div class="step-field">Chair Recruitments.Management Call Date → today</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Support Team Call</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">7</span><div class="step-content"><div class="step-action"><strong>Sign the chair.</strong> Write today's date into Contract Effective Date.</div><div class="step-field">Chair Recruitments.Contract Effective Date → today</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Signed Customer</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">8</span><div class="step-content"><div class="step-action"><strong>Assign to an Active Group.</strong> Create a Group membership where Group Status = Active.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Active Chair</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">9</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync shows Active Chair.</strong></div><div class="expect">✓ Expected: HubSpot Chair Engagement Status = <strong>Active Chair</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead.</strong> Status Reason = non-Qualified.</div><div class="expect">✓ Chair Engagement Status = <strong>Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Qualify the lead.</strong> Status Reason = "Qualified". First Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>Qualified Lead</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>First call.</strong> First Call Date = today. Second Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>1st Call</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Second call.</strong> Second Call Date = today. Leadership Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>2nd Call</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Leadership team call.</strong> Leadership Call Date = today. Management Call Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>Leadership Team Call</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.5" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.5" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">6</span><div class="step-content"><div class="step-action"><strong>Support team call.</strong> Management Call Date = today. Contract Effective Date null.</div><div class="expect">✓ Chair Engagement Status = <strong>Support Team Call</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.6" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.6" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">7</span><div class="step-content"><div class="step-action"><strong>Sign the chair.</strong> Contract Effective Date = today.</div><div class="expect">✓ Chair Engagement Status = <strong>Signed Customer</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.7" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.7" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">8</span><div class="step-content"><div class="step-action"><strong>Assign to an Active Group.</strong> Create group membership where Group Status = Active.</div><div class="expect">✓ Chair Engagement Status = <strong>Active Chair</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.8" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.8" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">9</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot Chair Engagement Status = <strong>Active Chair</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.1.9" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.1.9" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 
-  <!-- 2.2 -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">2.2</span>
-      <span class="test-title">Soft Funnel Exit (Chair)</span>
-      <span class="test-record-ref">Reginald TEST</span>
-      <span class="chevron">▾</span>
+      <span class="test-num">2.2</span><span class="test-title">Soft Funnel Exit (Chair)</span><span class="test-record-ref">Reginald TEST</span><span class="chevron">▾</span>
     </div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Reginald TEST</td></tr><tr><td>Email</td><td>reginald.test-66aljy1y@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead, set SFE Status Reason on Lead.</strong> Use one of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Soft Funnel Exit</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Reset, qualify, create Chair Recruitment. Set Chair Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Commitment Fees Issue</code>, <code>Financial Runway</code>, <code>Ghosting</code>, <code>Not Interested in BD</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>, <code>Timing Issue</code>.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Soft Funnel Exit</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set SFE Status Reason on Lead.</strong> One of: <code># of Employees</code>, <code>Not Suitable for TEC</code>, <code>Pre-Revenue</code>, <code>Title</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Soft Funnel Exit</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.2.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.2.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Qualify, create Chair Recruitment. Set Recruitment Status Reason to one of: <code>Cannot Contact</code>, <code>Commitment Fees Issue</code>, <code>Financial Runway</code>, <code>Ghosting</code>, <code>Not Interested in BD</code>, <code>Prospect Not Interested</code>, <code>Situation Change</code>, <code>Timing Issue</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Soft Funnel Exit</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.2.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.2.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 
-  <!-- 2.3 -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">2.3</span>
-      <span class="test-title">Hard Funnel Exit (Chair)</span>
-      <span class="test-record-ref">Constance TEST</span>
-      <span class="chevron">▾</span>
+      <span class="test-num">2.3</span><span class="test-title">Hard Funnel Exit (Chair)</span><span class="test-record-ref">Constance TEST</span><span class="chevron">▾</span>
     </div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Constance TEST</td></tr><tr><td>Email</td><td>constance.test-azhuq6tw@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead, set HFE Status Reason on Lead.</strong> Use one of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Hard Funnel Exit</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Set Chair Recruitment Status Reason to one of: <code>BPC/Leadership Not Interested</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Hard Funnel Exit</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which value used?"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set HFE Status Reason on Lead.</strong> One of: <code>Archived</code>, <code>Cannot Contact</code>, <code>Deceased</code>, <code>Do Not Call</code>, <code>No Longer Interested</code>, <code>Region</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Hard Funnel Exit</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.3.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.3.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Test Chair Recruitment path.</strong> Set Recruitment Status Reason to one of: <code>BPC/Leadership Not Interested</code>, <code>Not Marketing Qualified</code>, <code>Not Sales Qualified</code>.</div><div class="expect">✓ Chair Engagement Status = <strong>Hard Funnel Exit</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.3.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.3.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which value?" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 
-  <!-- 2.4 negative -->
   <div class="test-card">
     <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">2.4</span>
-      <span class="test-title">Negative test: "Building Chair" must not appear</span>
-      <span class="test-record-ref">Winifred TEST</span>
-      <span class="chevron">▾</span>
-      <span class="tag tag-neg">Negative</span>
+      <span class="test-num">2.4</span><span class="test-title">Negative: "Building Chair" must not appear</span><span class="test-record-ref">Winifred TEST</span><span class="chevron">▾</span>
+      <span class="tag tag-neg" style="margin-left:4px">Negative</span>
     </div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Winifred TEST</td></tr><tr><td>Email</td><td>winifred.test-kb7caaxl@testrecord.invalid</td></tr></table></div>
-      <div class="note">Building Chair was removed from the spec during development — it was absorbed into Active Chair. This test confirms that value does not exist or is not triggered.</div>
+      <div class="note">Building Chair was removed — absorbed into Active Chair. Pending-group chairs should land on Active Chair.</div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Check the Chair Engagement Status picklist in D365.</strong> Open the field configuration and review available values.</div><div class="expect-neg">✗ "Building Chair" must NOT appear as a selectable value in the picklist.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create Winifred TEST.</strong> Qualify her, sign her as a chair (Contract Effective Date filled). Assign her only to a Group where Group Status = Pending.</div><div class="expect">✓ Expected: Chair Engagement Status = <strong>Active Chair</strong> (Pending group chairs are now classified as Active Chair, not Building Chair).</div><div class="expect-neg">✗ Fail if: Status shows "Building Chair" or is blank.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Check Chair Engagement Status picklist in D365.</strong></div><div class="expect-neg">✗ "Building Chair" must NOT appear as a selectable value.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.4.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.4.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Sign Winifred as a chair. Assign only to a Pending group.</strong></div><div class="expect">✓ Chair Engagement Status = <strong>Active Chair</strong></div><div class="expect-neg">✗ Fail if "Building Chair" or blank.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="2.4.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="2.4.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
 </div>
 
-<!-- ============================================================ SECTION 3: STAFF -->
+<!-- ═══════════════════════════ SECTION 3: STAFF ═══════════════════════════ -->
 <div class="test-section">
-  <div class="test-section-header">
-    <h2>3 — Staff Status</h2>
-    <span class="us-ref">US-39, US-69</span>
-    <span class="tag tag-staff">Staff</span>
-  </div>
-
+  <div class="test-section-header"><h2>3 — Staff Status</h2><span class="us-ref">US-39, US-69</span><span class="tag tag-staff">Staff</span></div>
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">3.1</span>
-      <span class="test-title">Staff Status logic and HubSpot sync</span>
-      <span class="test-record-ref">Wallace TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">3.1</span><span class="test-title">Staff Status logic and HubSpot sync</span><span class="test-record-ref">Wallace TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Wallace TEST</td></tr><tr><td>Email</td><td>wallace.test-rg2zktfc@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Wallace TEST with no memberships.</strong> Verify default state.</div><div class="expect">✓ Expected: Staff Status = <strong>No / unchecked</strong> (default).</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create a Membership record.</strong> Set Program = Staff, Status = Active.</div><div class="step-field">Membership.Program → Staff · Status → Active</div><div class="expect">✓ Expected: Staff Status = <strong>Yes / checked</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong> Find Wallace TEST in HubSpot.</div><div class="expect">✓ Expected: HubSpot "Staff Status" property = <strong>Staff</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Deactivate the Staff membership.</strong> Set Membership Status = Inactive.</div><div class="expect">✓ Expected: Staff Status = <strong>No / unchecked</strong>. HubSpot property clears to null.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Wallace TEST, no memberships.</strong></div><div class="expect">✓ Staff Status = <strong>No / unchecked</strong> (default)</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create Membership.</strong> Program = Staff, Status = Active.</div><div class="expect">✓ Staff Status = <strong>Yes / checked</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot "Staff Status" = <strong>Staff</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.1.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.1.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Deactivate Staff membership.</strong> Membership Status = Inactive.</div><div class="expect">✓ Staff Status = <strong>No</strong>. HubSpot clears to null.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.1.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.1.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">3.2</span>
-      <span class="test-title">Staff + Member co-existence — fields populate independently</span>
-      <span class="test-record-ref">Harriet TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">3.2</span><span class="test-title">Staff + Member co-existence — fields populate independently</span><span class="test-record-ref">Harriet TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Harriet TEST</td></tr><tr><td>Email</td><td>harriet.test-8fzxw58d@testrecord.invalid</td></tr></table></div>
-      <div class="note">Confirmed in US-39 discussion: a TEC staff member can also hold a member-type membership. Both fields must reflect their independent logic simultaneously.</div>
+      <div class="note">A TEC staff member can also hold a member-type membership. Both fields must reflect their logic simultaneously without overwriting each other.</div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Harriet TEST. Add a Staff membership.</strong> Program = Staff, Status = Active.</div><div class="expect">✓ Expected: Staff Status = <strong>Yes</strong>. Member Engagement Status = null (no Lead record yet).</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create a Lead record for Harriet.</strong> Leave Status Reason blank.</div><div class="expect">✓ Expected: Member Engagement Status = <strong>Lead</strong>. Staff Status remains <strong>Yes</strong>. Both fields populated simultaneously.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Add a member-type membership.</strong> Create a second Membership record with a non-Staff program (Is Member = Yes), Status = Active.</div><div class="expect">✓ Expected: Staff Status = <strong>Yes</strong>. Member Engagement Status = <strong>Active Member</strong>. Neither overwrites the other.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Verify both fields in HubSpot.</strong></div><div class="expect">✓ Expected: HubSpot contact shows Staff Status = <strong>Staff</strong> AND Member Engagement Status = <strong>Active Member</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Harriet TEST. Add Staff membership.</strong> Program = Staff, Status = Active.</div><div class="expect">✓ Staff Status = <strong>Yes</strong>. Member Engagement Status = null (no Lead yet).</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.2.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.2.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create a Lead record for Harriet.</strong> Leave Status Reason blank.</div><div class="expect">✓ Member Engagement Status = <strong>Lead</strong>. Staff Status remains <strong>Yes</strong>. Both present simultaneously.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.2.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.2.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Add a member-type membership.</strong> Non-Staff program (Is Member = Yes), Status = Active.</div><div class="expect">✓ Staff Status = <strong>Yes</strong>. Member Engagement Status = <strong>Active Member</strong>. Neither overwrites the other.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.2.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.2.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Verify both fields in HubSpot.</strong></div><div class="expect">✓ HubSpot: Staff Status = <strong>Staff</strong> AND Member Engagement Status = <strong>Active Member</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="3.2.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="3.2.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================================ SECTION 4: SPEAKER -->
+<!-- ═══════════════════════════ SECTION 4: SPEAKER ═══════════════════════════ -->
 <div class="test-section">
-  <div class="test-section-header">
-    <h2>4 — Speaker Status &amp; Vetting Status</h2>
-    <span class="us-ref">US-64, US-65, US-71 · Bug-75</span>
-    <span class="tag tag-speaker">Speaker</span>
-  </div>
-
+  <div class="test-section-header"><h2>4 — Speaker Status &amp; Vetting Status</h2><span class="us-ref">US-64, US-65, US-71 · Bug-75</span><span class="tag tag-speaker">Speaker</span></div>
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">4.1</span>
-      <span class="test-title">Speaker Status — Active path</span>
-      <span class="test-record-ref">Theodore TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">4.1</span><span class="test-title">Speaker Status — Active path</span><span class="test-record-ref">Theodore TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Theodore TEST</td></tr><tr><td>Email</td><td>theodore.test-sijyqlry@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Theodore TEST.</strong> No memberships yet. Check defaults on Speaker tab.</div><div class="expect">✓ Expected: Speaker Status = <strong>blank/null</strong>. Vetting Status = <strong>blank/null</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Create an Active speaker membership.</strong> Program where Is Speaker = Yes. Membership Status = Active. Leave Vetting Status blank.</div><div class="expect">✓ Expected: Speaker Status = <strong>blank</strong> still (Vetting not complete yet).</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Set Vetting Status = Vetting In Progress.</strong></div><div class="expect">✓ Expected: Speaker Status = <strong>blank</strong> (In Progress does not activate).</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Set Vetting Status = Vetting Complete.</strong></div><div class="expect">✓ Expected: Speaker Status = <strong>Active</strong>. (Refresh page if not immediate — known behavior.)</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ Expected: HubSpot Speaker Status = <strong>Active</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Theodore TEST. No memberships.</strong></div><div class="expect">✓ Speaker Status = <strong>blank</strong>. Vetting Status = <strong>blank</strong>.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Add Active speaker membership.</strong> Program where Is Speaker = Yes. Status = Active. Vetting Status = blank.</div><div class="expect">✓ Speaker Status = <strong>blank</strong> (vetting not complete yet)</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Set Vetting Status = Vetting In Progress.</strong></div><div class="expect">✓ Speaker Status = <strong>blank</strong> (In Progress does not activate)</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.1.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.1.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Set Vetting Status = Vetting Complete.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong>. Refresh page if not immediate — known Dataverse behavior.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.1.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.1.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot Speaker Status = <strong>Active</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.1.5" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.1.5" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">4.2</span>
-      <span class="test-title">Speaker Status — Inactive path</span>
-      <span class="test-record-ref">Rosalind TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">4.2</span><span class="test-title">Speaker Status — Inactive path</span><span class="test-record-ref">Rosalind TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Rosalind TEST</td></tr><tr><td>Email</td><td>rosalind.test-z9dl5ugp@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Rosalind TEST. Add an Active speaker membership. Set Vetting Status = Vetting Complete.</strong></div><div class="expect">✓ Expected: Speaker Status = <strong>Active</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Deactivate the speaker membership.</strong> Set Membership Status = Inactive.</div><div class="expect">✓ Expected: Speaker Status = <strong>Inactive</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ Expected: HubSpot Speaker Status = <strong>Inactive</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Active speaker membership + Vetting Status = Vetting Complete.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.2.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.2.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Deactivate speaker membership.</strong> Status = Inactive.</div><div class="expect">✓ Speaker Status = <strong>Inactive</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.2.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.2.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify HubSpot sync.</strong></div><div class="expect">✓ HubSpot Speaker Status = <strong>Inactive</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.2.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.2.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">4.3</span>
-      <span class="test-title">Vetting reversion edge case + Bug 75 regression</span>
-      <span class="test-record-ref">Archibald TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">4.3</span><span class="test-title">Vetting reversion edge case + Bug 75 regression</span><span class="test-record-ref">Archibald TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Archibald TEST</td></tr><tr><td>Email</td><td>archibald.test-b0tdqedw@testrecord.invalid</td></tr></table></div>
-      <div class="note">This test covers the confirmed edge case (US-64 discussion) where Vetting Status reverts from Complete back to In Progress, and simultaneously serves as the regression test for Bug 75.</div>
+      <div class="note">Covers the confirmed edge case where Vetting Status reverts from Complete → In Progress. Simultaneously serves as Bug 75 regression.</div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Set up: Active speaker membership + Vetting Status = Vetting Complete.</strong></div><div class="expect">✓ Expected: Speaker Status = <strong>Active</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Revert Vetting Status to Vetting In Progress.</strong> Save the record. Refresh the page.</div><div class="expect">✓ Expected: Speaker Status = <strong>blank/null</strong> (not Active, not Inactive). Confirm this happens within 1–2 refreshes.</div><div class="expect-neg">✗ Bug 75 failure mode: Speaker Status stays Active and does not clear.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="How many refreshes needed?"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Set Vetting Status = blank/null. Refresh.</strong></div><div class="expect">✓ Expected: Speaker Status = <strong>blank/null</strong>.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Restore Vetting Status = Vetting Complete. Verify HubSpot receives the re-activated value.</strong></div><div class="expect">✓ Expected: Speaker Status = <strong>Active</strong> in D365 and HubSpot.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Active speaker membership + Vetting Complete.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.3.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.3.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Revert Vetting Status → Vetting In Progress. Save. Refresh.</strong></div><div class="expect">✓ Speaker Status = <strong>blank/null</strong>. Resolves within 1–2 refreshes.</div><div class="expect-neg">✗ Bug 75: Speaker Status stays Active and does not clear.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.3.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="How many refreshes?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.3.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="How many refreshes?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Clear Vetting Status entirely (null). Refresh.</strong></div><div class="expect">✓ Speaker Status = <strong>blank/null</strong></div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.3.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.3.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Restore Vetting Complete. Verify HubSpot re-activates.</strong></div><div class="expect">✓ Speaker Status = <strong>Active</strong> in D365 and HubSpot</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="4.3.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="4.3.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================================ SECTION 5: PROGRAM TYPE -->
+<!-- ═══════════════════════════ SECTION 5: PROGRAM TYPE ═══════════════════════════ -->
 <div class="test-section">
-  <div class="test-section-header">
-    <h2>5 — Program Type Infrastructure &amp; Sync</h2>
-    <span class="us-ref">US-48, US-53, US-55, US-56</span>
-    <span class="tag tag-program">Program</span>
-  </div>
-
+  <div class="test-section-header"><h2>5 — Program Type Infrastructure &amp; Sync</h2><span class="us-ref">US-48, US-53, US-55, US-56</span><span class="tag tag-program">Program</span></div>
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">5.1</span>
-      <span class="test-title">Program Type picklist values on Program table</span>
-      <span class="test-record-ref">No synthetic record needed</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">5.1</span><span class="test-title">Program Type picklist — correct values only</span><span class="test-record-ref">No record needed</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open the Program table in D365. Open the Program Type field configuration.</strong></div><div class="expect">✓ Expected: Available values = <strong>AL, CEO, KEY, TSB, TI, AUX</strong> only. No legacy/unused values visible in the dropdown.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="List any unexpected values shown…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm AUX is present and selectable.</strong></div><div class="expect">✓ Expected: AUX appears and can be selected on a Program record.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open Program table, check Program Type dropdown.</strong></div><div class="expect">✓ Values = <strong>AL, CEO, KEY, TSB, TI, AUX</strong> only. No legacy values visible.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Any unexpected values?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Any unexpected values?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm AUX is present and selectable.</strong></div><div class="expect">✓ AUX appears and can be saved on a Program record.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">5.2</span>
-      <span class="test-title">Program Type auto-populates on Group from Program</span>
-      <span class="test-record-ref">No synthetic record needed</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">5.2</span><span class="test-title">Program Type auto-populates on Group from Program</span><span class="test-record-ref">No record needed</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create or open a test Group record. Select a Program (required field).</strong></div><div class="expect">✓ Expected: Program Type on the Group auto-populates from the assigned Program's Program Type. Refresh if not immediate.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Program Type field on Group is locked.</strong> Attempt to manually edit it.</div><div class="expect-neg">✗ Field must be non-editable. If it can be edited, this is a failure.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Confirm Program field locks after Group save.</strong> Attempt to change Program on a saved Group record.</div><div class="expect-neg">✗ Program field must be locked after save. If it can be changed, this is a failure.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open a test Group. Select a Program. Save.</strong></div><div class="expect">✓ Program Type auto-populates from the Program's Program Type after refresh.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.2.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.2.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Program Type on Group is locked.</strong> Attempt manual edit.</div><div class="expect-neg">✗ Field must be non-editable.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.2.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.2.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Confirm Program field locks after Group save.</strong> Attempt to change Program on a saved Group.</div><div class="expect-neg">✗ Program must be locked post-save.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.2.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.2.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">5.3</span>
-      <span class="test-title">Program Type auto-populates on Membership from Group</span>
-      <span class="test-record-ref">Millicent TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">5.3</span><span class="test-title">Program Type auto-populates on Membership + syncs to HubSpot</span><span class="test-record-ref">Millicent TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Millicent TEST</td></tr><tr><td>Email</td><td>millicent.test-17hlpimv@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create a member-type Membership for Millicent TEST.</strong> Select a Group that has a Program Type assigned (from test 5.2). Save.</div><div class="expect">✓ Expected: Membership.Program Type auto-populates from the Group's Program Type. Value appears below Program field and above Group field after refresh.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="What value appeared?"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Membership Program Type field is read-only.</strong></div><div class="expect-neg">✗ Field must not be editable by users.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify Program Type syncs to HubSpot Contact.</strong> Check HubSpot "Program Type" property on Millicent TEST.</div><div class="expect">✓ Expected: HubSpot Program Type = same value as Membership.Program Type in D365.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Confirm Chair/Speaker/Staff memberships do NOT populate Program Type.</strong> Create a membership with a non-member program type (e.g. Staff). Check Program Type field.</div><div class="expect-neg">✗ Program Type must remain blank for non-member membership types.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create member-type Membership for Millicent. Assign a Group that has Program Type set (from 5.2). Save.</strong></div><div class="expect">✓ Membership.Program Type auto-populates from Group's Program Type after refresh. Field sits below Program, above Group.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.3.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="What value appeared?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.3.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="What value appeared?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Membership Program Type is read-only.</strong></div><div class="expect-neg">✗ Field must not be editable by users.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.3.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.3.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Verify Program Type syncs to HubSpot Contact.</strong></div><div class="expect">✓ HubSpot Program Type = same value as Membership.Program Type in D365.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.3.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.3.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Confirm non-member memberships do NOT populate Program Type.</strong> Create a Staff membership. Check Program Type field.</div><div class="expect-neg">✗ Program Type must remain blank for Staff/Chair/Speaker memberships.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="5.3.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="5.3.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================================ SECTION 6: FIELD SYNCS -->
+<!-- ═══════════════════════════ SECTION 6: FIELD SYNCS ═══════════════════════════ -->
 <div class="test-section">
-  <div class="test-section-header">
-    <h2>6 — Recruitment Field Syncs</h2>
-    <span class="us-ref">US-40, US-47</span>
-    <span class="tag tag-sync">Sync</span>
-  </div>
-
+  <div class="test-section-header"><h2>6 — Recruitment Field Syncs</h2><span class="us-ref">US-40, US-47</span><span class="tag tag-sync">Sync</span></div>
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">6.1</span>
-      <span class="test-title">Initial Conversation Date sync — D365 → HubSpot</span>
-      <span class="test-record-ref">Evangeline TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">6.1</span><span class="test-title">Initial Conversation Date sync — D365 → HubSpot</span><span class="test-record-ref">Evangeline TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Evangeline TEST</td></tr><tr><td>Email</td><td>evangeline.test-0t7dlupk@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Evangeline TEST. Qualify her lead. Create a Member Recruitment record.</strong> Leave Initial Conversation Date null.</div><div class="expect">✓ Expected: Contact field <code>tc_InitialConversationDateMR</code> = null. HubSpot Initial Conversation Date = blank.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set Initial Conversation Date on the Member Recruitment record.</strong> Use a specific date (e.g. today).</div><div class="expect">✓ Expected: Contact field <code>tc_InitialConversationDateMR</code> stamps with the same date. HubSpot "Initial Conversation Date" = that date after sync.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Date used? Date arrived in HubSpot?"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Clear Initial Conversation Date on the Recruitment record.</strong> Set it back to null.</div><div class="expect">✓ Expected: <code>tc_InitialConversationDateMR</code> clears on the Contact. HubSpot field clears.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Priority rule — add a second Member Recruitment record (older).</strong> Set Initial Conversation Date on the older record to a different date. Update the date on the newer record.</div><div class="expect">✓ Expected: Contact field reflects the <strong>most recently created</strong> Recruitment record's value, not the older one.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Which date appeared?"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Qualify Evangeline. Create Member Recruitment. Initial Conversation Date = null.</strong></div><div class="expect">✓ <code>tc_InitialConversationDateMR</code> = null. HubSpot Initial Conversation Date = blank.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="6.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="6.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set Initial Conversation Date on Recruitment.</strong> Use a specific date.</div><div class="expect">✓ Contact <code>tc_InitialConversationDateMR</code> stamps with the same date. HubSpot "Initial Conversation Date" = that date.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="6.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Date used / arrived?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="6.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Date used / arrived?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Clear Initial Conversation Date back to null.</strong></div><div class="expect">✓ Contact field clears. HubSpot field clears.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="6.1.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="6.1.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Priority rule — add a second (older) Recruitment record with a different date.</strong> Update the date on the newer record.</div><div class="expect">✓ Contact field reflects <strong>most recently created</strong> Recruitment record's value.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="6.1.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which date appeared?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="6.1.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Which date appeared?" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">6.2</span>
-      <span class="test-title">Program Fit sync — bidirectional logic</span>
-      <span class="test-record-ref">Cornelius TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">6.2</span><span class="test-title">Program Fit sync — bidirectional logic</span><span class="test-record-ref">Cornelius TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Cornelius TEST</td></tr><tr><td>Email</td><td>cornelius.test-46hvngld@testrecord.invalid</td></tr></table></div>
-      <div class="note">Program Fit has a direction flip: HubSpot writes first on form fill (no D365 value yet), then D365 overwrites upon qualification. These stages must be tested in sequence.</div>
+      <div class="note">Direction flip: HubSpot writes first on form fill, then D365 overwrites on qualification. Test in sequence.</div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Simulate a HubSpot form fill.</strong> Create Cornelius TEST via a form or manually in HubSpot with a Program Fit value set (e.g. "CEO"). Confirm the record syncs to D365 and populates the Lead.</div><div class="expect">✓ Expected: D365 Lead created. Program Fit field on the Lead (or Contact) reflects "CEO" (written by HubSpot).</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Qualify the lead in D365. Create a Member Recruitment record. Set Program Fit = "TEC" on the Recruitment record.</strong></div><div class="expect">✓ Expected: Contact field <code>tc_ProgramFitMR</code> = TEC. HubSpot Program Fit/Program field overwrites to <strong>TEC</strong>. (CEO = TEC mapping — confirm no duplication or conflict.)</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="What did HubSpot show?"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Test multiple Recruitment record priority rule.</strong> Create a second (older) Member Recruitment record with a different Program Fit value. Update the value on the newer one.</div><div class="expect">✓ Expected: Contact reflects the <strong>most recently created</strong> Recruitment record's Program Fit.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Cornelius via HubSpot form with Program Fit = "CEO". Confirm sync to D365.</strong></div><div class="expect">✓ D365 Lead created. Program Fit = "CEO" written by HubSpot.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="6.2.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="6.2.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Qualify in D365. Create Member Recruitment. Set Program Fit = "TEC".</strong></div><div class="expect">✓ <code>tc_ProgramFitMR</code> = TEC. HubSpot Program field overwrites to <strong>TEC</strong>. CEO = TEC mapping confirmed — no conflict.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="6.2.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="What did HubSpot show?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="6.2.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="What did HubSpot show?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Multiple Recruitment records — priority rule.</strong> Create a second (older) Recruitment with a different Program Fit. Update the newer record.</div><div class="expect">✓ Contact reflects <strong>most recently created</strong> Recruitment record's Program Fit.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="6.2.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="6.2.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================================ SECTION 7: LEAD TABLE -->
+<!-- ═══════════════════════════ SECTION 7: LEAD TABLE ═══════════════════════════ -->
 <div class="test-section">
-  <div class="test-section-header">
-    <h2>7 — Lead Table Updates</h2>
-    <span class="us-ref">US-41, US-49, US-50, US-74</span>
-    <span class="tag tag-lead">Lead</span>
-  </div>
-
+  <div class="test-section-header"><h2>7 — Lead Table Updates</h2><span class="us-ref">US-41, US-49, US-50, US-74</span><span class="tag tag-lead">Lead</span></div>
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">7.1</span>
-      <span class="test-title">Lead Source Detail rename and Lead Source Detail 2 creation</span>
-      <span class="test-record-ref">Mortimer TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">7.1</span><span class="test-title">Lead Source Detail rename and Lead Source Detail 2</span><span class="test-record-ref">Mortimer TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Mortimer TEST</td></tr><tr><td>Email</td><td>mortimer.test-tsute2dy@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open the Lead table form in D365.</strong> Verify field labels.</div><div class="expect">✓ Expected: Field is labelled <strong>"Lead Source Detail 1"</strong> (not "Lead Source Detail"). Field is locked/read-only.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Lead Source Detail 2 field exists below Lead Source Detail 1.</strong></div><div class="expect">✓ Expected: Single-line text field "Lead Source Detail 2" present, locked, with tooltip "Reference to 'Original Traffic Source Drill Down 2' (HubSpot)".</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Create Mortimer TEST via a HubSpot form (or manually with values set).</strong> Ensure Original Traffic Source Drill Down 1 and Drill Down 2 are both populated in HubSpot.</div><div class="expect">✓ Expected: D365 Lead Source Detail 1 = HubSpot's Drill Down 1 value. D365 Lead Source Detail 2 = HubSpot's Drill Down 2 value.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="What values arrived?"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Confirm "Inbound Email/Phone" value exists on Lead Source dropdown.</strong></div><div class="expect">✓ Expected: "Inbound Email/Phone" is selectable on the Lead Source (tc_LeadSource) field. This supports admin-created manual leads.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Open Lead table form. Check field labels.</strong></div><div class="expect">✓ Field labelled <strong>"Lead Source Detail 1"</strong> (not "Lead Source Detail"). Locked. Tooltip present.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="7.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="7.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Confirm Lead Source Detail 2 field exists below Detail 1.</strong></div><div class="expect">✓ Single-line text "Lead Source Detail 2". Locked. Tooltip references Drill Down 2.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="7.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="7.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Create Mortimer via HubSpot form with Drill Down 1 and Drill Down 2 populated.</strong></div><div class="expect">✓ D365 Lead Source Detail 1 = Drill Down 1 value. Lead Source Detail 2 = Drill Down 2 value.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="7.1.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="What values arrived?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="7.1.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="What values arrived?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Confirm "Inbound Email/Phone" value exists on Lead Source dropdown.</strong></div><div class="expect">✓ "Inbound Email/Phone" selectable on Lead Source (tc_LeadSource). Supports admin-created manual leads.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="7.1.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="7.1.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
-
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">7.2</span>
-      <span class="test-title">"Waiting For Response" status reason</span>
-      <span class="test-record-ref">Clementine TEST</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">7.2</span><span class="test-title">"Waiting For Response" status reason</span><span class="test-record-ref">Clementine TEST</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="record-box"><div class="rb-label">Test Record</div><table><tr><td>Name</td><td>Clementine TEST</td></tr><tr><td>Email</td><td>clementine.test-dsalc81v@testrecord.invalid</td></tr></table></div>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead for Clementine TEST. Open the Status Reason dropdown.</strong></div><div class="expect">✓ Expected: "Waiting For Response" appears as a selectable value under the Open status.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set Status Reason = "Waiting For Response". Save.</strong></div><div class="expect">✓ Expected: Lead saves successfully in a paused state. Member Engagement Status = <strong>Lead</strong> (no exit logic triggered — this value is not in any SFE or HFE list).</div><div class="expect-neg">✗ Fail if: MES changes to Soft Funnel Exit, Hard Funnel Exit, or any other value.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Confirm "Not Enough Information" value exists on the Lead Status Reason when Status = Disqualify (US-57).</strong></div><div class="expect">✓ Expected: "Not Enough Information" appears as selectable when disqualifying a lead.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Create Lead for Clementine. Open Status Reason dropdown.</strong></div><div class="expect">✓ "Waiting For Response" appears under Open status.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="7.2.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="7.2.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Set Status Reason = "Waiting For Response". Save.</strong></div><div class="expect">✓ Lead saves. Member Engagement Status = <strong>Lead</strong>. No exit logic triggered.</div><div class="expect-neg">✗ Fail if MES changes to any exit value.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="7.2.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="7.2.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Confirm "Not Enough Information" exists on Status Reason when Status = Disqualify (US-57).</strong></div><div class="expect">✓ "Not Enough Information" selectable when disqualifying.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="7.2.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="7.2.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ============================================================ SECTION 8: HUBSPOT LISTS -->
+<!-- ═══════════════════════════ SECTION 8: HUBSPOT LISTS ═══════════════════════════ -->
 <div class="test-section">
-  <div class="test-section-header">
-    <h2>8 — HubSpot Active List Validation</h2>
-    <span class="us-ref">All sync stories</span>
-    <span class="tag tag-sync">HubSpot</span>
-  </div>
-  <div class="note" style="margin-bottom:16px;">Run this section after all other tests are complete. Use the records already created in sections 1–7.</div>
-
+  <div class="test-section-header"><h2>8 — HubSpot Active List Validation</h2><span class="us-ref">All sync stories</span><span class="tag tag-sync">HubSpot</span></div>
+  <div class="note" style="margin: 0 0 14px; padding: 8px 14px; background: var(--warn-bg); border-left: 3px solid var(--yellow); color: var(--warn-c); font-size: 13px;">Run this section after all other tests are complete. Use the records already created in sections 1–7.</div>
   <div class="test-card">
-    <div class="test-card-header" onclick="toggleCard(this)">
-      <span class="test-num">8.1</span>
-      <span class="test-title">Active list membership reflects current status values</span>
-      <span class="test-record-ref">All TEST records</span>
-      <span class="chevron">▾</span>
-    </div>
+    <div class="test-card-header" onclick="toggleCard(this)"><span class="test-num">8.1</span><span class="test-title">Active list membership reflects current status values</span><span class="test-record-ref">All TEST records</span><span class="chevron">▾</span></div>
     <div class="test-card-body">
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Pre-conversion lists.</strong> In HubSpot, open each active list built on Member Engagement Status and Chair Engagement Status values for Lead, Qualified Lead, SAL, SQL, 1st Call, 2nd Call, etc.</div><div class="expect">✓ Expected: Test records appear in lists matching their current status. No test record appears in a list for a status it does not currently hold.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Any mismatches?"></div></div></div></div>
-        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Post-conversion lists.</strong> Check Active Member and Active Chair lists.</div><div class="expect">✓ Expected: Margaret TEST (Active Member path) and Sylvia TEST (Active Chair path) appear. Former members appear in Former Member list.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Re-conversion lists.</strong> Check Soft Funnel Exit and Hard Funnel Exit lists.</div><div class="expect">✓ Expected: Douglas TEST (SFE), Patricia TEST (HFE), Reginald TEST (SFE chair), Constance TEST (HFE chair) appear in their respective lists.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Staff and Speaker lists.</strong> Confirm Wallace TEST and Harriet TEST appear in any Staff segment. Theodore TEST appears in Speaker Active list.</div><div class="expect">✓ Expected: All match their final status from sections 3 and 4.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Notes…"></div></div></div></div>
-        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>Confirm no test record carries a stale status.</strong> Spot-check 3–5 records that changed status during testing and confirm the old list dropped them.</div><div class="expect">✓ Expected: Records that advanced through statuses do not linger in previous-stage lists.</div><div class="pf-row"><span class="pf-label">Result:</span><button class="pf-btn" onclick="setPF(this,'pass')">Pass</button><button class="pf-btn" onclick="setPF(this,'fail')">Fail</button><div class="pf-note"><input type="text" placeholder="Records checked?"></div></div></div></div>
+        <div class="step"><span class="step-n">1</span><div class="step-content"><div class="step-action"><strong>Pre-conversion lists.</strong> Check lists built on MES and CES: Lead, Qualified Lead, SAL, SQL, 1st Call, 2nd Call, etc.</div><div class="expect">✓ Test records appear in lists matching their current status. No record appears in a list for a status it doesn't currently hold.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="8.1.1" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Any mismatches?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="8.1.1" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Any mismatches?" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">2</span><div class="step-content"><div class="step-action"><strong>Post-conversion lists.</strong> Active Member, Active Chair.</div><div class="expect">✓ Margaret TEST (Active Member path) and Sylvia TEST (Active Chair path) appear. Former Member list contains Margaret at end state.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="8.1.2" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="8.1.2" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">3</span><div class="step-content"><div class="step-action"><strong>Re-conversion lists.</strong> Soft Funnel Exit and Hard Funnel Exit.</div><div class="expect">✓ Douglas (SFE), Patricia (HFE), Reginald (SFE chair), Constance (HFE chair) in correct lists.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="8.1.3" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="8.1.3" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">4</span><div class="step-content"><div class="step-action"><strong>Staff and Speaker lists.</strong> Wallace and Harriet in Staff segment. Theodore in Speaker Active.</div><div class="expect">✓ All match final status from sections 3 and 4.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="8.1.4" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="8.1.4" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Notes…" oninput="handleNote(this)"></div></div></div></div>
+        <div class="step"><span class="step-n">5</span><div class="step-content"><div class="step-action"><strong>No stale status lingering.</strong> Spot-check 3–5 records that changed status during testing.</div><div class="expect">✓ Records that advanced through statuses do not remain in previous-stage lists.</div><div class="reviewer-rows"><div class="reviewer-row vivian" data-step="8.1.5" data-reviewer="vivian"><span class="reviewer-label">Vivian</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Records checked?" oninput="handleNote(this)"></div><div class="reviewer-row ryan" data-step="8.1.5" data-reviewer="ryan"><span class="reviewer-label">Ryan</span><button class="pf-btn" onclick="handlePF(this,'pass')">Pass</button><button class="pf-btn" onclick="handlePF(this,'fail')">Fail</button><input class="note-input" type="text" placeholder="Records checked?" oninput="handleNote(this)"></div></div></div></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- CLEANUP -->
 <hr class="section-rule">
 <div class="preamble">
-  <strong>Cleanup:</strong> When testing is complete, search both D365 and HubSpot for contacts/leads with Last Name = <code>TEST</code>. Bulk-delete all 20 synthetic records from both systems. Confirm no TEST records remain in any active list.
+  <strong>Cleanup:</strong> Search both D365 and HubSpot for Last Name = <code>TEST</code>. Bulk-delete all 20 synthetic records from both systems. Confirm no TEST records remain in any active list.
 </div>
 
 <script>
+  const OWNER  = 'thronesgit-teccanada';
+  const REPO   = 'upzoidssprint2-testingtracker';
+  const ISSUE  = 1;
+  const TOKEN  = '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';
+  const API    = `https://api.github.com/repos/${OWNER}/${REPO}/issues/${ISSUE}/comments`;
+  const HDRS   = { 'Authorization': `Bearer ${TOKEN}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+
+  let state = {};
+  let saveTimer = null;
+  let commentId = null;
+
+  function setSyncStatus(s, msg) {
+    const el = document.getElementById('sync-status');
+    el.className = s;
+    el.textContent = msg;
+  }
+
+  async function loadState() {
+    setSyncStatus('syncing', 'loading…');
+    try {
+      const res = await fetch(API + '?per_page=100', { headers: HDRS });
+      const comments = await res.json();
+      for (const c of comments) {
+        if (c.body && c.body.startsWith('```json-state')) {
+          commentId = c.id;
+          const raw = c.body.replace(/```json-state\n?/, '').replace(/\n?```$/, '').trim();
+          state = JSON.parse(raw);
+          break;
+        }
+      }
+      applyState();
+      setSyncStatus('saved', '✓ loaded');
+    } catch(e) {
+      setSyncStatus('error', 'load error');
+    }
+  }
+
+  function applyState() {
+    document.querySelectorAll('.reviewer-row').forEach(row => {
+      const step = row.dataset.step;
+      const rev  = row.dataset.reviewer;
+      const key  = `${step}__${rev}`;
+      if (!state[key]) return;
+      const { result, note } = state[key];
+      if (result) {
+        const btn = row.querySelector(`.pf-btn:${result === 'pass' ? 'first' : 'last'}-of-type`);
+        if (btn) { btn.classList.add(result === 'pass' ? 'active-pass' : 'active-fail'); }
+      }
+      if (note) { const inp = row.querySelector('.note-input'); if (inp) inp.value = note; }
+    });
+    updateCounts();
+  }
+
+  function stateKey(row) {
+    return `${row.dataset.step}__${row.dataset.reviewer}`;
+  }
+
+  function handlePF(btn, result) {
+    const row = btn.closest('.reviewer-row');
+    const alreadyActive = btn.classList.contains(`active-${result}`);
+    row.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active-pass','active-fail'));
+    if (!alreadyActive) btn.classList.add(result === 'pass' ? 'active-pass' : 'active-fail');
+    const key = stateKey(row);
+    if (!state[key]) state[key] = {};
+    state[key].result = alreadyActive ? null : result;
+    updateCounts();
+    scheduleSave();
+  }
+
+  function handleNote(input) {
+    const row = input.closest('.reviewer-row');
+    const key = stateKey(row);
+    if (!state[key]) state[key] = {};
+    state[key].note = input.value;
+    scheduleSave();
+  }
+
+  function scheduleSave() {
+    setSyncStatus('syncing', 'saving…');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 1500);
+  }
+
+  async function saveState() {
+    const body = '```json-state\n' + JSON.stringify(state) + '\n```';
+    try {
+      if (commentId) {
+        await fetch(`${API.replace('/comments','')}/../issues/${ISSUE}/comments/${commentId}`.replace(/issues\/\d+\/\.\.\/issues/, 'issues').replace('/comments/' + commentId, '').replace('issues/1', `issues/comments/${commentId}`), {
+          method: 'PATCH',
+          headers: HDRS,
+          body: JSON.stringify({ body })
+        });
+      } else {
+        const res = await fetch(API, { method: 'POST', headers: HDRS, body: JSON.stringify({ body }) });
+        const data = await res.json();
+        commentId = data.id;
+      }
+      setSyncStatus('saved', '✓ saved');
+    } catch(e) {
+      setSyncStatus('error', 'save error');
+    }
+  }
+
+  function updateCounts() {
+    let vp=0, vf=0, rp=0, rf=0;
+    document.querySelectorAll('.reviewer-row').forEach(row => {
+      const isVivian = row.classList.contains('vivian');
+      if (row.querySelector('.active-pass')) isVivian ? vp++ : rp++;
+      if (row.querySelector('.active-fail')) isVivian ? vf++ : rf++;
+    });
+    document.getElementById('v-pass').textContent = vp;
+    document.getElementById('v-fail').textContent = vf;
+    document.getElementById('r-pass').textContent = rp;
+    document.getElementById('r-fail').textContent = rf;
+  }
+
   function toggleCard(header) {
-    const body = header.nextElementSibling;
+    const body    = header.nextElementSibling;
     const chevron = header.querySelector('.chevron');
-    const isOpen = body.classList.contains('open');
+    const isOpen  = body.classList.contains('open');
     body.classList.toggle('open', !isOpen);
     chevron.classList.toggle('open', !isOpen);
     header.classList.toggle('open', !isOpen);
   }
 
-  function setPF(btn, result) {
-    const row = btn.closest('.pf-row');
-    row.querySelectorAll('.pf-btn').forEach(b => {
-      b.classList.remove('active-pass','active-fail');
-    });
-    btn.classList.add(result === 'pass' ? 'active-pass' : 'active-fail');
-    updateCounts();
+  // Fix the comment update URL properly
+  async function saveState() {
+    const body = '```json-state\n' + JSON.stringify(state) + '\n```';
+    const updateUrl = `https://api.github.com/repos/${OWNER}/${REPO}/issues/comments/${commentId}`;
+    try {
+      if (commentId) {
+        await fetch(updateUrl, { method: 'PATCH', headers: HDRS, body: JSON.stringify({ body }) });
+      } else {
+        const res = await fetch(API, { method: 'POST', headers: HDRS, body: JSON.stringify({ body }) });
+        const data = await res.json();
+        commentId = data.id;
+      }
+      setSyncStatus('saved', '✓ saved');
+    } catch(e) {
+      setSyncStatus('error', 'save error');
+    }
   }
 
-  function updateCounts() {
-    const allRows = document.querySelectorAll('.pf-row');
-    let passes = 0, fails = 0;
-    allRows.forEach(row => {
-      if (row.querySelector('.active-pass')) passes++;
-      if (row.querySelector('.active-fail')) fails++;
-    });
-    document.getElementById('total-count').textContent = allRows.length;
-    document.getElementById('pass-count').textContent = passes;
-    document.getElementById('fail-count').textContent = fails;
-  }
-
-  updateCounts();
+  loadState();
 </script>
 </body>
 </html>
